@@ -7,6 +7,12 @@ class LastTabStore {
 
   static const _key = 'last_open_tab';
 
+  /// Tab position the Help tab occupied before the Privacy tab was added.
+  static const _legacyHelpIndex = 7;
+
+  /// Current position of the Help tab, which moved when Privacy was inserted.
+  static const _helpIndex = 8;
+
   /// Injectable backing store; defaults to `SharedPreferencesAsync`.
   final SharedPreferencesAsync? preferences;
 
@@ -22,7 +28,12 @@ class LastTabStore {
     }
     try {
       final index = await _instance.getInt(_key);
-      return index == null || index < 0 ? null : index;
+      if (index == null || index < 0) {
+        return null;
+      }
+      // Indexes saved before Privacy existed would now open Privacy instead of
+      // the tab the player was actually on, so shift the Help tab forward.
+      return index == _legacyHelpIndex ? _helpIndex : index;
     } on StateError {
       // No shared-preferences platform is configured (e.g. widget tests).
       _platformUnavailable = true;

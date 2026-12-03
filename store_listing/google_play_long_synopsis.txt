@@ -31,12 +31,16 @@ CUSTOMIZE AND PLAY
 - Prefill each bet or raise window with the last amount entered
 - Reopen on the last tab that was open
 - Choose from 10 card-back designs, remembered between sessions
-- Zoom the responsive game table to suit your screen
+- Zoom the responsive game table from 75% to 200% to suit your screen
 - Reset the player count, bank, and ante to defaults when you want a fresh start
-The default table has five players, a 1,000-chip bank, a 2-chip ante, and a five-card Draw limit. Resetting funds also clears the saved Five Card hand. The Card Backs tab changes the design used for face-down cards. Help explains the games and controls. Information includes Contact and Inquiries tools, which require an internet connection. Contact submissions include app and device-layout details; Inquiries shows submissions for the current app package.
+- Read the Privacy tab for the policy and warranty disclaimer, bundled for offline use
+
+The default table has five players, a 1,000-chip bank, a 2-chip ante, and a five-card Draw limit. Resetting funds also clears the saved Five Card hand. The Card Backs tab changes the design used for face-down cards. Help explains the games and controls. Privacy shows the policy and warranty disclaimer published at privacy.stefanronnkvist.com, covering this and the other StefanRonnkvist.com apps.
 
 Teach Mode estimates a suggested bet from the current hand, opponents, pot, call cost, and available bank. Suggestions are guidance, not a guarantee of winning. Wagers cannot exceed the player's available virtual-chip bank.
 
+No account or sign-in is required. The Information tab includes Contact and Inquiries tools, which require an internet connection. Contact submissions include app and device-layout details and are used only to answer your message. Play Poker uses no analytics, advertising, or third-party services, and stores game progress only on your device.
+
 Play Poker uses a standard 52-card deck and recognizes hands from High Card through Straight Flush. Responsive tables support phones, tablets, and larger screens, while the tab bar scrolls when space is limited.
 
-The Five Card table restores its current hand and progress when you return, and the app reopens on the last tab that was open; the last wager amount entered also prefills the next bet or raise window. Other game tables start fresh when their page is recreated. All chips are virtual, and Play Poker does not support real-money wagering or prizes.
+The Five Card table restores its current hand and progress when you return, and the app reopens on the last tab that was open; the last wager amount entered also prefills the next bet or raise window. Other game tables start fresh when their page is recreated. All chips are virtual, with no real-money wagering or prizes.

@@ -112,8 +112,10 @@ Add-Check -name 'Store listing names every tab' -passed ($missingInStore.Count -
 $titleQuote = [char]34
 $titleApos = [char]39
 $charClass = '[' + $titleQuote + $titleApos + ']'
-$notCharClass = '[^' + $titleQuote + $titleApos + '\r\n]'
-$helpTitlePattern = 'title:\s*' + $charClass + '(?<title>' + $notCharClass + '+?)' + $charClass + ','
+# The closing quote must be the same character that opened the title, so a
+# label containing the other quote (for example "Hold'em") is read whole
+# instead of being cut short at the apostrophe.
+$helpTitlePattern = 'title:\s*(?<q>' + $charClass + ')(?<title>(?:(?!\k<q>).)+)\k<q>,'
 $helpSectionTitles = @([regex]::Matches($help, $helpTitlePattern) |
     ForEach-Object { $_.Groups['title'].Value.Trim() })
 $missingInHelp = @($appTabs | Where-Object { $helpSectionTitles -notcontains $_ })

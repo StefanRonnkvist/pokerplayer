@@ -26,6 +26,7 @@ void main() {
       'Teach Mode',
       'Virtual Chips and Progress',
       'Information',
+      'Privacy',
       'Help',
     ]) {
       expect(find.text(title), findsOneWidget);
@@ -49,6 +50,10 @@ void main() {
     );
     expect(
       find.textContaining('virtual chips only; there is no real-money'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('privacy policy and warranty disclaimer'),
       findsOneWidget,
     );
   });

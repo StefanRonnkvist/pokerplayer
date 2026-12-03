@@ -116,6 +116,17 @@ class HelpPage extends StatelessWidget {
           'connection.',
     ),
     (
+      icon: Icons.verified_user_outlined,
+      title: 'Privacy',
+      description:
+          'Read the privacy policy and warranty disclaimer that apply to this '
+          'and the other StefanRonnkvist.com apps. It covers information you '
+          'send through Contact, how that information is used and shared, the '
+          'third-party services (none), the list of covered apps, and the '
+          'warranty terms. The policy is bundled with the app and works '
+          'offline.',
+    ),
+    (
       icon: Icons.help_outline,
       title: 'Help',
       description:
