@@ -1,7 +1,7 @@
 name: playpoker
 description: "Five-card, Draw, Stud, Stud7, and Hold'em poker with virtual chips and computer opponents."
 publish_to: 'none'
-version: 0.1.41+42
+version: 0.1.43+44
 
 environment:
   sdk: ^3.13.2
@@ -34,4 +34,4 @@ flutter:
 
 msix_config:
   display_name: Play Poker
-  msix_version: 0.1.41.42
+  msix_version: 0.1.43.44
