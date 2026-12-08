@@ -1,6 +1,6 @@
-# Play Poker
+# Poker Player
 
-Play Poker is a Flutter poker app with five game variants, configurable virtual-chip tables, and computer-controlled opponents. Player 1 is always you; the remaining seats are automated. The app supports Android, web, and Windows release builds.
+Poker Player is a Flutter poker app with five game variants, configurable virtual-chip tables, and computer-controlled opponents. Player 1 is always you; the remaining seats are automated. The app supports Android, web, and Windows release builds.
 
 ## Poker Games
 
@@ -46,11 +46,11 @@ Select **Deal** to begin a hand and post the ante. Available betting actions are
 
 The Five Card game restores its cards, bankrolls, wagers, player actions, folds, and result when the app reopens. The selected card back is also retained, and the app reopens on the last tab that was open. The last amount entered in a bet or raise window is saved and used to prefill the next wager window, even after restarting the app. Draw, Stud, Stud7, and Hold'em currently start fresh when their page is recreated.
 
-All banks, antes, wagers, and pots are virtual. Play Poker does not support real-money wagering or prizes.
+All banks, antes, wagers, and pots are virtual. Poker Player does not support real-money wagering or prizes.
 
 ## Privacy
 
-Play Poker has no account or sign-in and uses no analytics, advertising, or third-party services. The card back, last open tab, saved Five Card hand, and last wager amount are stored locally on the device. Contact messages are sent over the network and include the app and device-layout details shown above. The **Privacy** tab reproduces the policy and warranty disclaimer published at [privacy.stefanronnkvist.com](https://privacy.stefanronnkvist.com), which covers every app in the same package family.
+Poker Player has no account or sign-in and uses no analytics, advertising, or third-party services. The card back, last open tab, saved Five Card hand, and last wager amount are stored locally on the device. Contact messages are sent over the network and include the app and device-layout details shown above. The **Privacy** tab reproduces the policy and warranty disclaimer published at [privacy.stefanronnkvist.com](https://privacy.stefanronnkvist.com), which covers every app in the same package family.
 
 ## Dependencies
 
@@ -120,7 +120,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The current app version is **0.1.43+44**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. Update this README version when the app version changes.
+The current app version is **0.1.44+45**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. Update this README version when the app version changes.
 
 ## Store Listing
 

@@ -1,6 +1,6 @@
 {
-    "name": "Play Poker",
-    "short_name": "Play Poker",
+    "name": "Poker Player",
+    "short_name": "Poker Player",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

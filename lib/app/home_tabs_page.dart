@@ -257,7 +257,7 @@ class _HomeTabsPageState extends State<HomeTabsPage>
             painter: FeltTexturePainter(),
             child: SizedBox.expand(),
           ),
-          title: const Text('Play Poker'),
+          title: const Text('Poker Player'),
           actions: [
             Builder(
               builder: (context) => IconButton(

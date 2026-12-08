@@ -15,7 +15,7 @@ void main() {
   group('Privacy variables boot capture', () {
     test('default privacy variables are populated before and after boot', () {
       expect(appDeveloper, equals('Stefan Ronnkvist'));
-      expect(appDisplayName, equals('Play Poker'));
+      expect(appDisplayName, equals('Poker Player'));
       expect(appPackageName, equals('com.stefanronnkvist.paid.playpoker'));
       expect(privacyPolicyEffectiveDate, matches(r'^\d{2}/\d{2}/\d{4}$'));
       expect(appBuildDate, equals(privacyPolicyEffectiveDate));
@@ -59,14 +59,14 @@ void main() {
         await captureBootVariables(packageInfo: emptyInfo);
 
         expect(appDeveloper, equals('Stefan Ronnkvist'));
-        expect(appDisplayName, equals('Play Poker'));
+        expect(appDisplayName, equals('Poker Player'));
         expect(appPackageName, equals('com.stefanronnkvist.paid.playpoker'));
       },
     );
 
     test('captureBootVariables ensures package name is the full package name when given short or placeholder name', () async {
       final shortInfo = PackageInfo(
-        appName: 'Play Poker',
+        appName: 'Poker Player',
         packageName: 'playpoker',
         version: '0.1.41',
         buildNumber: '42',
@@ -75,7 +75,7 @@ void main() {
       expect(appPackageName, equals('com.stefanronnkvist.paid.playpoker'));
 
       final templateInfo = PackageInfo(
-        appName: 'Play Poker',
+        appName: 'Poker Player',
         packageName: 'com.example.playpoker',
         version: '0.1.41',
         buildNumber: '42',
@@ -122,7 +122,7 @@ void main() {
       'postAppData sends captured privacy variables in HTTP payload',
       () async {
         PackageInfo.setMockInitialValues(
-          appName: 'Play Poker',
+          appName: 'Poker Player',
           packageName: 'com.stefanronnkvist.paid.playpoker',
           version: '0.1.41',
           buildNumber: '42',
@@ -143,7 +143,7 @@ void main() {
         expect(success, isTrue);
         expect(capturedBody, isNotNull);
         expect(capturedBody!['developer'], equals('Stefan Ronnkvist'));
-        expect(capturedBody!['appName'], equals('Play Poker'));
+        expect(capturedBody!['appName'], equals('Poker Player'));
         expect(
           capturedBody!['packageName'],
           equals('com.stefanronnkvist.paid.playpoker'),
@@ -154,7 +154,7 @@ void main() {
 
     test('fetchCurrentAppData falls back to captured privacy variables on network error', () async {
       PackageInfo.setMockInitialValues(
-        appName: 'Play Poker',
+        appName: 'Poker Player',
         packageName: 'com.stefanronnkvist.paid.playpoker',
         version: '0.1.41',
         buildNumber: '42',
@@ -168,7 +168,7 @@ void main() {
 
       final currentApp = await fetchCurrentAppData(client: mockClient);
       expect(currentApp.developer, equals('Stefan Ronnkvist'));
-      expect(currentApp.appName, equals('Play Poker'));
+      expect(currentApp.appName, equals('Poker Player'));
       expect(
         currentApp.packageName,
         equals('com.stefanronnkvist.paid.playpoker'),
@@ -180,14 +180,14 @@ void main() {
       'fetchCurrentAppData finds entry in remote CSV when present',
       () async {
         PackageInfo.setMockInitialValues(
-          appName: 'Play Poker',
+          appName: 'Poker Player',
           packageName: 'com.stefanronnkvist.paid.playpoker',
           version: '0.1.41',
           buildNumber: '42',
           buildSignature: '',
         );
         const csvContent = '''developer,app_name,package_name,build_date
-"Stefan Ronnkvist","Play Poker",com.stefanronnkvist.paid.playpoker,12/06/2026
+"Stefan Ronnkvist","Poker Player",com.stefanronnkvist.paid.playpoker,12/06/2026
 ''';
         final mockClient = MockClient((request) async {
           if (request.url.toString() == projectsCsvUrl) {
@@ -198,7 +198,7 @@ void main() {
 
         final currentApp = await fetchCurrentAppData(client: mockClient);
         expect(currentApp.developer, equals('Stefan Ronnkvist'));
-        expect(currentApp.appName, equals('Play Poker'));
+        expect(currentApp.appName, equals('Poker Player'));
         expect(
           currentApp.packageName,
           equals('com.stefanronnkvist.paid.playpoker'),
@@ -215,7 +215,7 @@ void main() {
 
       final mockClient = MockClient((request) async {
         const csvContent = '''developer,app_name,package_name,build_date
-"Stefan Ronnkvist","Play Poker",com.stefanronnkvist.paid.playpoker,12/06/2026
+"Stefan Ronnkvist","Poker Player",com.stefanronnkvist.paid.playpoker,12/06/2026
 ''';
         return http.Response.bytes(utf8.encode(csvContent), 200);
       });

@@ -25,7 +25,7 @@ class SplashScreen extends StatelessWidget {
               ),
               SizedBox(height: 24),
               Text(
-                'Play Poker',
+                'Poker Player',
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 30,

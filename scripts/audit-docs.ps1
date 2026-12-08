@@ -195,7 +195,7 @@ if (-not (Test-Path $reportDirectory)) {
     New-Item -ItemType Directory -Path $reportDirectory -Force | Out-Null
 }
 $report = @(
-    'Play Poker documentation audit'
+    'Poker Player documentation audit'
     "Generated: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
     "App version: $appVersion"
     ''

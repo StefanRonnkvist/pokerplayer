@@ -70,7 +70,7 @@ class PrivacyPage extends StatelessWidget {
     (name: 'Math Simple', package: 'com.stefanronnkvist.mathsimple'),
     (name: 'Number Pick', package: 'com.stefanronnkvist.numberpick'),
     (name: 'Airline Investor', package: 'com.stefanronnkvist.airlineinvestor'),
-    (name: 'Play Poker', package: 'com.stefanronnkvist.playpoker'),
+    (name: 'Poker Player', package: 'com.stefanronnkvist.playpoker'),
     (name: 'Square Number', package: 'com.stefanronnkvist.squarenumber'),
     (name: 'Shuffle Master', package: 'com.stefanronnkvist.shufflemaster'),
     (

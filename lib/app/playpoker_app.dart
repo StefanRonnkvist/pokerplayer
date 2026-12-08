@@ -68,7 +68,7 @@ class _PlayPokerAppState extends State<PlayPokerApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Play Poker',
+      title: 'Poker Player',
       debugShowCheckedModeBanner: false,
       home: AnimatedSwitcher(
         duration: const Duration(milliseconds: 350),

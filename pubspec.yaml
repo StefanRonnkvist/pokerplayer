@@ -28,5 +28,5 @@ flutter:
     - web/icons/icon-512.png
 
 msix_config:
-  display_name: Play Poker
+  display_name: Poker Player
   msix_version: 0.1.44.45

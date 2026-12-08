@@ -50,7 +50,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 const defaultAppDeveloper = 'Stefan Ronnkvist';
 
 /// Default display name for this app.
-const defaultAppDisplayName = 'Play Poker';
+const defaultAppDisplayName = 'Poker Player';
 
 /// Default full package name for this app.
 const defaultAppPackageName = 'com.stefanronnkvist.paid.playpoker';

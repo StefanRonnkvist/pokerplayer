@@ -1,4 +1,4 @@
-Play Poker brings five classic poker variants together with virtual chips and computer-controlled opponents. Take the Player 1 seat and configure a table for 2-5 players. Choose your action as each street develops, then compare cards at showdown—no real-money wagering or prizes.
+Poker Player brings five classic poker variants together with virtual chips and computer-controlled opponents. Take the Player 1 seat and configure a table for 2-5 players. Choose your action as each street develops, then compare cards at showdown—no real-money wagering or prizes.
 
 FIVE CARD
 
@@ -14,7 +14,7 @@ Play five betting streets as cards arrive. The first and fifth cards are dealt f
 
 SEVEN-CARD STUD (STUD7)
 
-Play seven betting streets with the first and seventh cards down and five cards visible. At showdown, Play Poker evaluates the best five-card combination from each active player's seven cards.
+Play seven betting streets with the first and seventh cards down and five cards visible. At showdown, Poker Player evaluates the best five-card combination from each active player's seven cards.
 
 TEXAS HOLD'EM
 
@@ -44,6 +44,6 @@ Teach Mode estimates a suggested bet from the current hand, opponents, pot, call
 
 NO SIGN-IN, RESPECTS PRIVACY
 
-No account or sign-in is required. The Information tab includes Contact and Inquiries tools, which require an internet connection. Contact submissions include app and device-layout details and are used only to answer your message. Play Poker uses no analytics, advertising, or third-party tracking, and stores game progress only on your device.
+No account or sign-in is required. The Information tab includes Contact and Inquiries tools, which require an internet connection. Contact submissions include app and device-layout details and are used only to answer your message. Poker Player uses no analytics, advertising, or third-party tracking, and stores game progress only on your device.
 
-Play Poker uses a standard 52-card deck and recognizes hands from High Card through Straight Flush. Responsive tables support phones, tablets, and larger screens, while the tab bar scrolls when space is limited. All chips are virtual, with no real-money wagering or prizes.
+Poker Player uses a standard 52-card deck and recognizes hands from High Card through Straight Flush. Responsive tables support phones, tablets, and larger screens, while the tab bar scrolls when space is limited. All chips are virtual, with no real-money wagering or prizes.

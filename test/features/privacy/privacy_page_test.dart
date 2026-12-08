@@ -53,7 +53,7 @@ void main() {
     );
 
     // Projects are listed with the package name used by the published policy.
-    expect(find.text('Play Poker'), findsOneWidget);
+    expect(find.text('Poker Player'), findsOneWidget);
     expect(
       find.text('Package: com.stefanronnkvist.playpoker'),
       findsOneWidget,
