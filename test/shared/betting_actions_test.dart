@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playpoker/app/shared/widgets/betting_actions.dart';
+import 'package:playpoker/shared/betting_actions.dart';
 
 void main() {
   Widget buildActions(double width) => MaterialApp(

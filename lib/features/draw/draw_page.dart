@@ -4,18 +4,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:playing_cards/playing_cards.dart';
 
-import '../../app/shared/game_layout.dart';
-import '../../app/shared/widgets/betting_actions.dart';
-import '../../app/shared/widgets/game_deck_button_styles.dart';
-import '../../shared/cards/card_back.dart';
+import '../../shared/betting_actions.dart';
+import '../../shared/card_back.dart';
 import '../../shared/card_table_surface.dart';
-import '../../shared/wagers/last_wager_store.dart';
-import '../../shared/cards/playing_card_face.dart';
+import '../../shared/chip_stacks.dart';
+import '../../shared/computer_strategy.dart';
 import '../../shared/computer_win_celebration.dart';
-import '../five_card/models/poker_hand.dart';
-import '../five_card/strategy/computer_strategy.dart';
-import '../five_card/widgets/chip_stacks.dart';
-import '../five_card/widgets/table_wagers.dart';
+import '../../shared/game_deck_button_styles.dart';
+import '../../shared/game_layout.dart';
+import '../../shared/last_wager_store.dart';
+import '../../shared/playing_card_face.dart';
+import '../../shared/poker_hand.dart';
+import '../../shared/table_wagers.dart';
 
 class DrawPage extends StatefulWidget {
   const DrawPage({

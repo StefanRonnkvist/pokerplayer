@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import '../models/poker_hand.dart';
+import 'poker_hand.dart';
 
 /// Betting actions that the automated player can choose.
 enum ComputerAction { bet, call, raise, fold }

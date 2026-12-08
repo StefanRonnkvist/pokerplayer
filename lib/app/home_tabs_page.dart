@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../features/draw/draw_page.dart';
 import '../features/five_card/five_card_page.dart';
-import '../features/five_card/persistence/five_card_state_store.dart';
+import '../features/five_card/five_card_state_store.dart';
 import '../features/card_backs/card_back_selector.dart';
 import '../features/help/help_page.dart';
 import '../features/holdem/holdem_page.dart';
@@ -13,8 +13,8 @@ import '../features/information/information_page.dart';
 import '../features/privacy/privacy_kit.dart';
 import '../features/stud/stud_page.dart';
 import '../shared/card_table_surface.dart';
-import '../shared/cards/card_back.dart';
-import 'shared/last_tab_store.dart';
+import '../shared/card_back.dart';
+import '../shared/last_tab_store.dart';
 
 /// Hosts all game variants and distributes shared table settings to each tab.
 class HomeTabsPage extends StatefulWidget {

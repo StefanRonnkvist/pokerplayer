@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:playpoker/app/home_tabs_page.dart';
 import 'package:playpoker/features/five_card/five_card_page.dart';
-import 'package:playpoker/features/five_card/persistence/five_card_state_store.dart';
+import 'package:playpoker/features/five_card/five_card_state_store.dart';
 import 'package:playpoker/features/stud/stud_page.dart';
 
 void main() {

@@ -1,16 +1,16 @@
-Play Poker brings five poker variants together with virtual chips and computer-controlled opponents. Take the Player 1 seat and configure a table for 2-5 players. Choose your action as the hand develops, then compare cards at showdown—no real-money wagering or prizes.
+Play Poker brings five classic poker variants together with virtual chips and computer-controlled opponents. Take the Player 1 seat and configure a table for 2-5 players. Choose your action as each street develops, then compare cards at showdown—no real-money wagering or prizes.
 
 FIVE CARD
 
-Deal five cards to every player, complete the betting, and reveal the active hands. Standard poker rankings and tie-break rules identify the winner or tied winners. Five Card also restores its cards, bankrolls, wagers, actions, folds, and result when you return.
+Deal five cards to every player, complete the betting round, and reveal the active hands. Standard poker rankings and tie-break rules identify the winner or split pot. Five Card also automatically restores its cards, bankrolls, wagers, actions, folds, and result when you return.
 
 DRAW
 
-Play five-card draw with a configurable replacement limit. Complete the betting round, tap the cards you want to replace and press Draw N, or stand pat to keep all five cards, then compare the remaining hands at showdown. Buttons stay visible on the felt even when disabled, and computer players choose their own discards.
+Play five-card draw with a configurable replacement limit. Complete the betting round, tap the cards you want to replace, and press Draw N, or stand pat to keep all five cards, then compare remaining hands at showdown. Buttons stay visible on the felt even when disabled, and computer players choose their own discards.
 
 FIVE-CARD STUD
 
-Play five betting streets as the cards arrive. The first and fifth cards are down, while cards two through four are visible. Tap your down cards to view them and follow each opponent's exposed cards and wagers.
+Play five betting streets as cards arrive. The first and fifth cards are dealt face down, while cards two through four are dealt face up. Tap your down cards to view them and follow each opponent's exposed cards and wagers.
 
 SEVEN-CARD STUD (STUD7)
 
@@ -22,25 +22,28 @@ Receive two private hole cards and play four betting rounds: pre-flop, flop, tur
 
 CUSTOMIZE AND PLAY
 
-- Choose 2-5 players and set the starting virtual-chip bank and ante
-- Set the maximum Draw replacements (1-5)
+- Choose 2-5 players and configure starting virtual-chip bank and ante
+- Set maximum Draw replacements (1-5)
 - Turn on Teach Mode for Player 1 betting suggestions
-- Track bankrolls and wagers with animated chip stacks
+- Track bankrolls and wagers with animated chip stacks across 13 denominations
+- Enjoy playful opponent quips when a computer wins consecutive hands
 - Continue watching computer play after you fold
-- Award the pot or split it automatically when hands tie
+- Automatically award the pot or split it on ties
 - Prefill each bet or raise window with the last amount entered
 - Reopen on the last tab that was open
 - Choose from 10 card-back designs, remembered between sessions
 - Zoom the responsive game table from 75% to 200% to suit your screen
-- Reset the player count, bank, and ante to defaults when you want a fresh start
+- Reset player count, bank, and ante to defaults whenever you want a fresh start
 - Read the Privacy tab for the policy and warranty disclaimer, bundled for offline use
+
+TABLE SETTINGS AND MODES
 
 The default table has five players, a 1,000-chip bank, a 2-chip ante, and a five-card Draw limit. Resetting funds also clears the saved Five Card hand. The Card Backs tab changes the design used for face-down cards. Help explains the games and controls. Privacy shows the policy and warranty disclaimer published at privacy.stefanronnkvist.com, covering this and the other StefanRonnkvist.com apps.
 
 Teach Mode estimates a suggested bet from the current hand, opponents, pot, call cost, and available bank. Suggestions are guidance, not a guarantee of winning. Wagers cannot exceed the player's available virtual-chip bank.
 
-No account or sign-in is required. The Information tab includes Contact and Inquiries tools, which require an internet connection. Contact submissions include app and device-layout details and are used only to answer your message. Play Poker uses no analytics, advertising, or third-party services, and stores game progress only on your device.
+NO SIGN-IN, RESPECTS PRIVACY
 
-Play Poker uses a standard 52-card deck and recognizes hands from High Card through Straight Flush. Responsive tables support phones, tablets, and larger screens, while the tab bar scrolls when space is limited.
+No account or sign-in is required. The Information tab includes Contact and Inquiries tools, which require an internet connection. Contact submissions include app and device-layout details and are used only to answer your message. Play Poker uses no analytics, advertising, or third-party tracking, and stores game progress only on your device.
 
-The Five Card table restores its current hand and progress when you return, and the app reopens on the last tab that was open; the last wager amount entered also prefills the next bet or raise window. Other game tables start fresh when their page is recreated. All chips are virtual, with no real-money wagering or prizes.
+Play Poker uses a standard 52-card deck and recognizes hands from High Card through Straight Flush. Responsive tables support phones, tablets, and larger screens, while the tab bar scrolls when space is limited. All chips are virtual, with no real-money wagering or prizes.

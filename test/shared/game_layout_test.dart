@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playpoker/app/shared/game_layout.dart';
+import 'package:playpoker/shared/game_layout.dart';
 
 void main() {
   test('phone layouts stack player hands in one column', () {

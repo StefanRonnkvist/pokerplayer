@@ -29,7 +29,11 @@ Play Poker is a Flutter poker app with five game variants, configurable virtual-
 ## App Tabs
 
 - **Card Backs:** Select the design used by face-down cards in every game.
-- **Five Card, Draw, Stud, Stud7, Hold'em:** Open a poker table for that variant.
+- **Five Card:** Play classic 5-card poker with a betting round, showdown, and persistent table state.
+- **Draw:** Play five-card draw with configurable discard limits and stand-pat options.
+- **Stud:** Play five-card stud with exposed cards and multi-street betting after every card.
+- **Stud7:** Play seven-card stud where each player's best five cards from seven determine the winner.
+- **Hold'em:** Play Texas Hold'em with private hole cards, shared community board (flop, turn, river), and four betting rounds.
 - **Information:** Use the Contact and Inquiries sub-tabs to contact the developer and review submitted inquiries. These features require an internet connection.
 - **Privacy:** Read the privacy policy and warranty disclaimer for this and the other StefanRonnkvist.com apps, including the list of covered package names. The policy is bundled with the app and works offline.
 - **Help:** Read in-app game rules and control guidance.
@@ -116,7 +120,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The current app version is **0.1.40+41**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. Update this README version when the app version changes.
+The current app version is **0.1.43+44**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. Update this README version when the app version changes.
 
 ## Store Listing
 
@@ -128,18 +132,17 @@ Google Play copy is maintained in `store_listing/`:
 ## Project Layout
 
 - `lib/main.dart` is the application entry point.
-- `lib/app/` contains startup state, splash presentation, and tab composition.
+- `lib/app/` contains startup state, splash presentation, and the root navigation shell (`HomeTabsPage`).
 - `lib/features/card_backs/` contains the card-back selection experience.
-- `lib/features/five_card/` contains Five Card, shared hand evaluation, computer strategy, chip widgets, and persisted game state.
-- `lib/features/draw/` contains the Draw game.
-- `lib/features/stud/` contains the shared Stud, Stud7, and multi-street betting controller.
-- `lib/features/holdem/` contains the Hold'em game entry point.
-- `lib/features/help/` contains in-app guidance.
+- `lib/features/five_card/` contains Five Card poker and persisted game state.
+- `lib/features/draw/` contains the Five-Card Draw game.
+- `lib/features/stud/` contains the shared Stud and Stud7 multi-street betting controller.
+- `lib/features/holdem/` contains the Texas Hold'em game entry point.
+- `lib/features/information/` contains the Information tab, Contact form, and Inquiries views.
 - `lib/features/privacy/` contains the privacy policy and warranty tab.
-- `lib/shared/` contains shared card models and presentation widgets.
-- `lib/features/information/` contains the top-level Information tab.
-- `lib/contact/` contains the reusable contact form and inquiry views.
-- `test/` contains focused tests for app navigation, game features, and shared domain behavior.
-- `scripts/` contains maintenance, versioning, and release helpers.
-- `tool/` contains additional release automation.
+- `lib/features/help/` contains in-app gameplay guidance and table controls.
+- `lib/shared/` contains consolidated poker hand evaluation, AI betting strategy, chip stack rendering, table wagers, action controls, felt surfaces, card widgets, responsive layouts, and persistence stores.
+- `test/` contains unit and widget tests for app navigation, game features, hand evaluation, and shared domain behavior.
+- `scripts/` contains maintenance, documentation audit, versioning, and release helpers.
+- `tool/` contains release packaging and dependency tooling.
 - `store_listing/` contains publishing copy for the app stores.

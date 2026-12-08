@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:playing_cards/playing_cards.dart';
-import 'package:playpoker/features/five_card/models/poker_hand.dart';
+import 'package:playpoker/shared/poker_hand.dart';
 
 void main() {
   PlayingCard card(Suit suit, CardValue value) => standardFiftyTwoCardDeck()

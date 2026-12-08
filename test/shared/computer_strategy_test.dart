@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:playpoker/features/five_card/models/poker_hand.dart';
-import 'package:playpoker/features/five_card/strategy/computer_strategy.dart';
+import 'package:playpoker/shared/poker_hand.dart';
+import 'package:playpoker/shared/computer_strategy.dart';
 
 void main() {
   test('scales a recommended bet above break-even probability', () {

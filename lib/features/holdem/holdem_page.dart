@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../shared/cards/card_back.dart';
+import '../../shared/card_back.dart';
 import '../stud/stud_page.dart';
 
 class HoldemPage extends StatelessWidget {

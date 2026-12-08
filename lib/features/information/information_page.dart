@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../contact/contact_page.dart';
-import '../../contact/submissions_csv_page.dart';
+import 'contact_page.dart';
+import 'submissions_csv_page.dart';
 
 class InformationPage extends StatelessWidget {
   const InformationPage({super.key});

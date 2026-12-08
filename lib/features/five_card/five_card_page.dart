@@ -4,19 +4,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:playing_cards/playing_cards.dart';
 
-import '../../app/shared/game_layout.dart';
-import '../../app/shared/widgets/betting_actions.dart';
-import '../../app/shared/widgets/game_deck_button_styles.dart';
-import '../../shared/cards/card_back.dart';
-import '../../shared/wagers/last_wager_store.dart';
-import '../../shared/cards/playing_card_face.dart';
+import '../../shared/betting_actions.dart';
+import '../../shared/card_back.dart';
+import '../../shared/chip_stacks.dart';
+import '../../shared/computer_strategy.dart';
 import '../../shared/computer_win_celebration.dart';
+import '../../shared/game_deck_button_styles.dart';
+import '../../shared/game_layout.dart';
+import '../../shared/last_wager_store.dart';
+import '../../shared/playing_card_face.dart';
+import '../../shared/poker_hand.dart';
+import '../../shared/table_wagers.dart';
 import 'five_card_state.dart';
-import 'models/poker_hand.dart';
-import 'persistence/five_card_state_store.dart';
-import 'strategy/computer_strategy.dart';
-import 'widgets/chip_stacks.dart';
-import 'widgets/table_wagers.dart';
+import 'five_card_state_store.dart';
 
 class FiveCardPage extends StatefulWidget {
   const FiveCardPage({

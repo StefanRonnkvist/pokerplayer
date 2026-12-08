@@ -99,11 +99,21 @@ class HelpPage extends StatelessWidget {
       description:
           'All banks, antes, bets, and pots use virtual chips only; there is '
           'no real-money wagering or prizes. A wager cannot exceed the '
-          'available bank. The last amount you entered in a bet or raise '
-          'window is saved and used to prefill the next window, even after '
-          'restarting the app. The last open tab is restored on startup. Five '
-          'Card progress and the selected card back are remembered between '
-          'sessions; the other games start fresh.',
+          'available bank. Balances and wagers are visualized with realistic '
+          'stacked chips across 13 denominations from \$1 to \$100k. The last '
+          'amount you entered in a bet or raise window is saved and used to '
+          'prefill the next window, even after restarting the app. The last '
+          'open tab is restored on startup. Five Card progress and the selected '
+          'card back are remembered between sessions; the other games start '
+          'fresh.',
+    ),
+    (
+      icon: Icons.psychology_outlined,
+      title: 'Opponent Quips and Streaks',
+      description:
+          'Computer opponents celebrate when winning two consecutive hands '
+          'outright with a playful random quip on the table felt. Ties and '
+          'Player 1 victories break their streak.',
     ),
     (
       icon: Icons.info_outline,

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:playing_cards/playing_cards.dart';
-import 'package:playpoker/shared/cards/playing_card_face.dart';
+import 'package:playpoker/shared/playing_card_face.dart';
 
 void main() {
   testWidgets('shows the card rank and suit at compact table size', (

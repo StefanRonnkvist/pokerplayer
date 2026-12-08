@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:playpoker/features/holdem/holdem_page.dart';
-import 'package:playpoker/shared/cards/card_back.dart';
-import 'package:playpoker/shared/cards/playing_card_face.dart';
+import 'package:playpoker/shared/card_back.dart';
+import 'package:playpoker/shared/playing_card_face.dart';
 
 void main() {
   Widget buildPage({

@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../shared/cards/card_back.dart';
+import '../shared/card_back.dart';
 import 'home_tabs_page.dart';
-import 'shared/last_tab_store.dart';
+import '../shared/last_tab_store.dart';
 import 'splash_screen.dart';
 
 class PlayPokerApp extends StatefulWidget {
