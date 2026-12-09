@@ -1,49 +1,37 @@
-Poker Player brings five classic poker variants together with virtual chips and computer-controlled opponents. Take the Player 1 seat and configure a table for 2-5 players. Choose your action as each street develops, then compare cards at showdown—no real-money wagering or prizes.
+Poker Player brings five classic poker variants together with virtual chips and computer-controlled opponents. Take the Player 1 seat, configure a table for 2-5 players, and choose how to play each hand. No account or sign-in is required. All chips are virtual: there is no real-money wagering or prizes.
 
 FIVE CARD
-
-Deal five cards to every player, complete the betting round, and reveal the active hands. Standard poker rankings and tie-break rules identify the winner or split pot. Five Card also automatically restores its cards, bankrolls, wagers, actions, folds, and result when you return.
+Deal five cards to every player, complete a betting round, and reveal active hands. Standard poker rankings and tie-break rules determine the winner or split pot. Your in-progress Five Card hand, bankrolls, wagers, actions, folds, and result are restored when you return.
 
 DRAW
-
-Play five-card draw with a configurable replacement limit. Complete the betting round, tap the cards you want to replace, and press Draw N, or stand pat to keep all five cards, then compare remaining hands at showdown. Buttons stay visible on the felt even when disabled, and computer players choose their own discards.
+Play five-card draw with a configurable replacement limit. After betting, tap cards to replace and choose Draw N, or stand pat to keep all five. Computer players choose their own discards before showdown.
 
 FIVE-CARD STUD
-
-Play five betting streets as cards arrive. The first and fifth cards are dealt face down, while cards two through four are dealt face up. Tap your down cards to view them and follow each opponent's exposed cards and wagers.
+Bet as five cards arrive. The first and fifth cards are face down; cards two through four are visible. Tap your down cards to view them. The pot is awarded after the final betting round or when only one player remains.
 
 SEVEN-CARD STUD (STUD7)
 
-Play seven betting streets with the first and seventh cards down and five cards visible. At showdown, Poker Player evaluates the best five-card combination from each active player's seven cards.
+Play seven-card stud with betting as cards arrive. The first and seventh cards are down and five cards are visible. The best five-card hand from each active player's seven cards wins at showdown.
 
 TEXAS HOLD'EM
+Receive two private hole cards and play four betting rounds: pre-flop, flop, turn, and river. Five community cards build the board. The best five-card hand from your seven available cards wins. This table uses the configured ante rather than blinds.
 
-Receive two private hole cards and play four betting rounds: pre-flop, flop, turn, and river. Five shared community cards build the board. Each active player uses the best five-card combination available from their hole cards and the board. This table uses the configured ante rather than blinds.
+CUSTOMIZE YOUR TABLE
+- Choose 2-5 players and set the starting virtual-chip bank and ante
+- Set the maximum number of Draw replacements (1-5)
+- Enable Teach Mode for Player 1 betting suggestions
+- Bet, raise, call, check, or fold; computer opponents respond automatically
+- Watch computer play continue after you fold
+- Award the pot or split it between tied winners
+- See animated wager and bankroll stacks across 13 chip denominations
+- Choose from 10 card-back designs and retain your selection
+- Zoom responsive game tables from 75% to 200%
+- Reopen the last tab and prefill wager dialogs with your last amount
+- Reset table defaults and clear the saved Five Card hand
+Teach Mode estimates a suggested bet from hand strength, opponents, pot, call cost, and available bank. Suggestions are guidance, not a guarantee of winning. Wagers cannot exceed the available virtual-chip bank.
 
-CUSTOMIZE AND PLAY
+MORE APP TABS
+Card Backs selects the design for face-down cards. Information includes Contact and Inquiries, which require internet access. Contact sends the name, email, and message you enter, plus app and device-layout details, so the developer can reply. At startup, the app reports its developer, app name, package name, build date, and version to maintain the published app list; the report does not include your contact details or game state. The Privacy tab contains the policy and warranty disclaimer, works offline, and loads the current hosted project list and this installation's metadata when online. Help explains the games, settings, and controls.
 
-- Choose 2-5 players and configure starting virtual-chip bank and ante
-- Set maximum Draw replacements (1-5)
-- Turn on Teach Mode for Player 1 betting suggestions
-- Track bankrolls and wagers with animated chip stacks across 13 denominations
-- Enjoy playful opponent quips when a computer wins consecutive hands
-- Continue watching computer play after you fold
-- Automatically award the pot or split it on ties
-- Prefill each bet or raise window with the last amount entered
-- Reopen on the last tab that was open
-- Choose from 10 card-back designs, remembered between sessions
-- Zoom the responsive game table from 75% to 200% to suit your screen
-- Reset player count, bank, and ante to defaults whenever you want a fresh start
-- Read the Privacy tab for the policy and warranty disclaimer, bundled for offline use
-
-TABLE SETTINGS AND MODES
-
-The default table has five players, a 1,000-chip bank, a 2-chip ante, and a five-card Draw limit. Resetting funds also clears the saved Five Card hand. The Card Backs tab changes the design used for face-down cards. Help explains the games and controls. Privacy shows the policy and warranty disclaimer published at privacy.stefanronnkvist.com, covering this and the other StefanRonnkvist.com apps.
-
-Teach Mode estimates a suggested bet from the current hand, opponents, pot, call cost, and available bank. Suggestions are guidance, not a guarantee of winning. Wagers cannot exceed the player's available virtual-chip bank.
-
-NO SIGN-IN, RESPECTS PRIVACY
-
-No account or sign-in is required. The Information tab includes Contact and Inquiries tools, which require an internet connection. Contact submissions include app and device-layout details and are used only to answer your message. Poker Player uses no analytics, advertising, or third-party tracking, and stores game progress only on your device.
-
-Poker Player uses a standard 52-card deck and recognizes hands from High Card through Straight Flush. Responsive tables support phones, tablets, and larger screens, while the tab bar scrolls when space is limited. All chips are virtual, with no real-money wagering or prizes.
+PRIVACY AND PROGRESS
+No account, advertising, analytics, or third-party tracking is used. The selected card back, last open tab, last wager amount, and Five Card progress are saved locally on your device. Draw, Stud, Stud7, and Hold'em start fresh when their page is recreated. Poker Player uses a standard 52-card deck and recognizes hands from High Card through Straight Flush.

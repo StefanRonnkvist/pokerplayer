@@ -56,7 +56,7 @@ const defaultAppDisplayName = 'Poker Player';
 const defaultAppPackageName = 'com.stefanronnkvist.paid.playpoker';
 
 /// Default version number for this app.
-const defaultVersionNumber = '0.1.41';
+const defaultVersionNumber = '0.1.45';
 
 /// Checks whether [name] is a full reverse-DNS package name (e.g.
 /// `com.stefanronnkvist.paid.playpoker`). A short name without dots (such
@@ -557,8 +557,12 @@ const privacyPolicySections = <PrivacySection>[
   PrivacySection(
     title: 'Data Storage',
     description:
-        'All storage is local to your device. Nothing is stored remotely, '
-        'and no data is uploaded to a server or any cloud service.',
+        'Game preferences and Five Card progress are stored locally on your '
+        'device. Contact messages and app identity details are sent to the '
+        'developer over the network when you submit a message or when the '
+        'app starts. The app identity report contains the developer, app '
+        'name, package name, build date, and version; it does not include '
+        'your contact details or game state.',
   ),
   PrivacySection(
     title: 'How Information Is Used',

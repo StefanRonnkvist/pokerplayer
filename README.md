@@ -1,6 +1,6 @@
 # Poker Player
 
-Poker Player is a Flutter poker app with five game variants, configurable virtual-chip tables, and computer-controlled opponents. Player 1 is always you; the remaining seats are automated. The app supports Android, web, and Windows release builds.
+Poker Player is a Flutter poker app with five game variants, configurable virtual-chip tables, and computer-controlled opponents. Player 1 is always you; the remaining seats are automated. The app supports Android, web, and Windows release builds. All play uses virtual chips only; there is no real-money wagering or prizes. See [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md) for runtime flows, code-review findings, and safe simplification guidance.
 
 ## Poker Games
 
@@ -35,7 +35,7 @@ Poker Player is a Flutter poker app with five game variants, configurable virtua
 - **Stud7:** Play seven-card stud where each player's best five cards from seven determine the winner.
 - **Hold'em:** Play Texas Hold'em with private hole cards, shared community board (flop, turn, river), and four betting rounds.
 - **Information:** Use the Contact and Inquiries sub-tabs to contact the developer and review submitted inquiries. These features require an internet connection.
-- **Privacy:** Read the privacy policy and warranty disclaimer for this and the other StefanRonnkvist.com apps, including the list of covered package names. The policy is bundled with the app and works offline.
+- **Privacy:** Read the privacy policy and warranty disclaimer for this and the other StefanRonnkvist.com apps, including the list of covered package names. The policy is bundled with the app and works offline. The current hosted project list and this installation's metadata load when online. At startup, the app reports its developer, app name, package name, build date, and version for the published app list; it does not include your contact details or game state.
 - **Help:** Read in-app game rules and control guidance.
 
 Use the Settings button in the app bar to configure 2-5 players, starting virtual-chip bank, ante, the maximum Draw replacements (1-5), and Teach Mode. Defaults are five players, a 1,000-chip bank, a 2-chip ante, and up to five Draw replacements. Settings apply to the game tables; **Reset funds to defaults** also resets the player count, bank, and ante and clears the saved Five Card hand. Suggested bets are guidance rather than a guarantee of winning. Game tables adapt to the available screen size and include zoom controls.
@@ -50,11 +50,11 @@ All banks, antes, wagers, and pots are virtual. Poker Player does not support re
 
 ## Privacy
 
-Poker Player has no account or sign-in and uses no analytics, advertising, or third-party services. The card back, last open tab, saved Five Card hand, and last wager amount are stored locally on the device. Contact messages are sent over the network and include the app and device-layout details shown above. The **Privacy** tab reproduces the policy and warranty disclaimer published at [privacy.stefanronnkvist.com](https://privacy.stefanronnkvist.com), which covers every app in the same package family.
+Poker Player has no account or sign-in and uses no analytics, advertising, or third-party tracking. The card back, last open tab, saved Five Card hand, and last wager amount are stored locally on the device; Draw, Stud, Stud7, and Hold'em start fresh when their page is recreated. At startup, the app sends its developer, app name, package name, build date, and version to maintain the published app list; this report does not include your name, email, or game state. Contact messages are sent over the network and include the name, email, and message you provide, along with app and device-layout details, so the developer can reply. The **Privacy** tab includes the policy and warranty disclaimer published at [privacy.stefanronnkvist.com](https://privacy.stefanronnkvist.com), which covers every app in the same package family, plus the app's current hosted project list and metadata.
 
 ## Dependencies
 
-- `http` sends Contact messages and loads inquiries.
+- `http` sends the startup app-data report and Contact messages, and loads the hosted app list and inquiries.
 - `package_info_plus` supplies the app version attached to inquiries.
 - `shared_preferences` persists card back, tab, Five Card state, and wager settings.
 - `playing_cards` provides card models; `material_ui` supplies the widget theme.
@@ -120,7 +120,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The current app version is **0.1.44+45**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. Update this README version when the app version changes.
+The current app version is **0.1.45+46**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. Update this README version when the app version changes.
 
 ## Store Listing
 
@@ -139,10 +139,11 @@ Google Play copy is maintained in `store_listing/`:
 - `lib/features/stud/` contains the shared Stud and Stud7 multi-street betting controller.
 - `lib/features/holdem/` contains the Texas Hold'em game entry point.
 - `lib/features/information/` contains the Information tab, Contact form, and Inquiries views.
-- `lib/features/privacy/` contains the privacy policy and warranty tab.
+- `lib/features/privacy/` contains the privacy policy, app identity reporting, hosted app-data CSV client/parser, and warranty tab.
 - `lib/features/help/` contains in-app gameplay guidance and table controls.
 - `lib/shared/` contains consolidated poker hand evaluation, AI betting strategy, chip stack rendering, table wagers, action controls, felt surfaces, card widgets, responsive layouts, and persistence stores.
 - `test/` contains unit and widget tests for app navigation, game features, hand evaluation, and shared domain behavior.
 - `scripts/` contains maintenance, documentation audit, versioning, and release helpers.
 - `tool/` contains release packaging and dependency tooling.
 - `store_listing/` contains publishing copy for the app stores.
+- `docs/PROJECT_STRUCTURE.md` summarizes runtime flows, feature boundaries, code-review findings, and safe simplification areas.

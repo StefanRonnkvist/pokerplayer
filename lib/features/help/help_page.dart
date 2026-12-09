@@ -130,11 +130,15 @@ class HelpPage extends StatelessWidget {
       title: 'Privacy',
       description:
           'Read the privacy policy and warranty disclaimer that apply to this '
-          'and the other StefanRonnkvist.com apps. It covers information you '
-          'send through Contact, how that information is used and shared, the '
-          'third-party services (none), the list of covered apps, and the '
-          'warranty terms. The policy is bundled with the app and works '
-          'offline.',
+          'and the other StefanRonnkvist.com apps. The policy is bundled with '
+          'the app and works offline. At startup, the app sends its developer, '
+          'app name, package name, build date, and version to maintain the '
+          'published app list; this report does not include your name, email, '
+          'or game state. Contact sends the name, email, and message you enter '
+          'along with app and device-layout details so the developer can reply. '
+          'The Privacy tab also loads the current published project list and '
+          'this installation\'s metadata; that list and the Information tab '
+          'require an internet connection.',
     ),
     (
       icon: Icons.help_outline,

@@ -56,5 +56,8 @@ void main() {
       find.textContaining('privacy policy and warranty disclaimer'),
       findsOneWidget,
     );
+    expect(find.textContaining('published app list'), findsOneWidget);
+    expect(find.textContaining('does not include your name, email'), findsOneWidget);
+    expect(find.textContaining('current published project list'), findsOneWidget);
   });
 }

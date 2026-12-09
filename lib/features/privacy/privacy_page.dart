@@ -21,8 +21,12 @@ class PrivacyPage extends StatelessWidget {
     (
       title: 'Data Storage',
       body:
-          'All storage is local to your device. Nothing is stored remotely, '
-          'and no data is uploaded to a server or any cloud service.',
+          'Game preferences and Five Card progress are stored locally on your '
+          'device. Contact messages and app identity details are sent to the '
+          'developer over the network when you submit a message or when the '
+          'app starts. The app identity report contains the developer, app '
+          'name, package name, build date, and version; it does not include '
+          'your contact details or game state.',
     ),
     (
       title: 'How Information Is Used',

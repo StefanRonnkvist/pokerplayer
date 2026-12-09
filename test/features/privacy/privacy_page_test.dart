@@ -40,7 +40,11 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.textContaining('All storage is local to your device'),
+      find.textContaining('Game preferences and Five Card progress are stored locally'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('app identity report contains the developer'),
       findsOneWidget,
     );
     expect(
