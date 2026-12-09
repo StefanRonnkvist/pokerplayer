@@ -1,0 +1,12 @@
+url        https://playpoker.stefanronnkvist.com
+http       200
+load       40128ms
+title      "Play Poker — StefanRonnkvist.com"
+bodyChars  0
+patchright c:\Users\stefa\.vscode\extensions\danielsanmedium.dscodegpt-3.24.87\standalone\
+browser    pinned Chromium  C:\Users\stefa\AppData\Local\ms-playwright\chromium-1248\chrome-win64\chrome.exe
+eval       "EVAL ERROR: Error: page.evaluate: SyntaxError: Unexpected token ')'"
+
+console errors/warnings (0):
+
+requests failed (0):

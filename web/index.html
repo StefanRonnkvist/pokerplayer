@@ -39,18 +39,6 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
-  <script>
-    (async () => {
-      try {
-        await cookieStore.delete("myCookie");
-        document.getElementById("status").textContent =
-          'Cookie "myCookie" deleted automatically.';
-      } catch (err) {
-        document.getElementById("status").textContent =
-          "Error deleting cookie: " + err;
-      }
-    })();
-  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
