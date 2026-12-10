@@ -1,56 +1,50 @@
-# Project Structure and Code Review
-This document describes the smallest useful mental model for the repository. It intentionally separates the app into navigation, feature screens, shared game components, and persistence. Platform folders are build targets, not additional Dart application layers.
+# Simplified Project Structure and Code Review
+This guide captures the useful Dart source boundaries and runtime paths. Native platform folders are build targets, not separate application layers.
 
-## Simplified runtime structure
+## Simplified structure
 ```text
 lib/
-├── main.dart                  # Initialize Flutter, capture/report app identity
-├── app/
-│   ├── playpoker_app.dart     # Load saved preferences and show the app shell
-│   ├── home_tabs_page.dart    # Tabs, shared table settings, settings dialog
-│   └── splash_screen.dart
-├── features/                  # One user-facing area per folder
-│   ├── card_backs/
-│   ├── five_card/             # Five Card screen + serialized saved game
-│   ├── draw/
+├── main.dart                  # Flutter entry point
+├── app/                       # Startup, splash, root tabs, shared table settings
+├── features/
+│   ├── card_backs/            # Card-back selection
+│   ├── five_card/             # Five Card game and saved-game state
+│   ├── draw/                  # Five-card Draw
 │   ├── stud/                  # Shared Stud / Stud7 / Hold'em game controller
-│   ├── holdem/                # Hold'em entry point configured on StudPage
-│   ├── information/           # Contact form and hosted inquiries CSV
-│   ├── privacy/               # Policy, app metadata report, hosted app-data CSV
-│   └── help/
-└── shared/                    # Reusable UI, poker rules, betting and small stores
+│   ├── holdem/                # Hold'em configuration entry point
+│   ├── information/           # Contact submission and hosted Inquiries viewer
+│   └── help/                  # In-app game and control guidance
+└── shared/                    # Poker rules, AI, widgets, betting, persistence
 
-test/                          # Tests grouped by the same app/feature/shared areas
-assets/                        # Chip images, app icon and other bundled artwork
+test/                          # Unit/widget tests following app/features/shared
+assets/                        # Chip images and splash artwork
 store_listing/                 # Google Play descriptions
-scripts/                       # Documentation audit, versioning and release commands
-tool/                          # Build and dependency utilities
-android/ web/ windows/ ...     # Flutter platform projects and native configuration
+scripts/                       # Audits, versioning, release helpers
+tool/                          # Release packaging and dependency utilities
+android/ web/ windows/ ...     # Flutter platform builds
 ```
 
-## Main flows
-1. `main.dart` initializes Flutter and captures app identity; its best-effort startup report is sent independently of rendering the UI.
-2. `PlayPokerApp` reads the selected card back and last open tab, then creates `HomeTabsPage`.
-3. `HomeTabsPage` owns shared table configuration and hosts the nine tabs. Game pages receive settings as constructor arguments.
-4. Each feature owns its game-specific screen and rules. Shared card, chip, table, betting, and hand-evaluation widgets/logic live in `lib/shared/`.
-5. `SharedPreferencesAsync` backs the saved card back, last tab, last wager, and Five Card snapshot. The other poker variants start fresh when their page is recreated.
-6. Contact, Inquiries, and the app-data project list are network-backed; the privacy policy body and Help content are bundled and available offline. The Privacy tab also fetches the current hosted project list and this installation's metadata.
+## Runtime and network flows
+1. `main.dart` initializes Flutter and runs `PlayPokerApp`.
+2. `PlayPokerApp` loads the saved card back and tab index alongside a short splash delay, then creates `HomeTabsPage`.
+3. `HomeTabsPage` owns the eight top-level tabs and shared table settings. Game widgets receive the selected card back and table configuration through constructor arguments.
+4. Contact posts a URL-encoded form to `https://stefanronnkvist.com/contact.php` only after the user submits it. The request includes entered contact details/message and app, platform, and layout metadata.
+5. Inquiries fetches `https://stefanronnkvist.com/submissions.csv`, parses quoted CSV, and filters rows by the current app package. These Information actions need internet; poker games work offline.
+6. `SharedPreferencesAsync` persists the selected card back, last open tab, last wager amount, and Five Card snapshot. Other poker variants start fresh when their page is recreated.
 
 ## Code and logic review
-- Poker hand ranking is centralized in `shared/poker_hand.dart`; computer betting estimates and decisions are in `shared/computer_strategy.dart`.
-- `StudPage` is deliberately parameterized to share multi-street betting between Stud, Stud7, and Hold'em. `HoldemPage` is a thin configuration wrapper, not a separate game engine.
-- The game widgets currently combine state transitions, AI turn progression, wager dialogs, and presentation. This keeps feature boundaries clear, but the largest controllers (`five_card_page.dart`, `draw_page.dart`, and `stud_page.dart`) are substantial and repeat some betting orchestration.
-- `FiveCardState` version-checks and validates persisted JSON; stores are injectable, which supports widget/unit testing.
-- `LastTabStore` contains a migration for the Help tab index after Privacy was inserted. Preserve this behavior if tab order changes again.
-- In-app Help, README, and store copy should be updated together when gameplay or network data handling changes. The `scripts/audit-docs.ps1` command checks tab coverage, versions, and Google Play text limits.
+- `shared/poker_hand.dart` owns hand evaluation and tie breakers; `shared/computer_strategy.dart` contains computer betting decisions and estimates.
+- `StudPage` is intentionally parameterized to share the multi-street controller across Stud, Stud7, and Hold'em. `HoldemPage` is a thin game-configuration wrapper.
+- Game widgets combine presentation, round state, AI turn progression, and betting controls. The main large controllers are `five_card_page.dart`, `draw_page.dart`, and `stud_page.dart`; retain their game-specific rules when making focused changes.
+- `FiveCardState` validates and version-checks serialized snapshots. Its persistence adapter is injectable for tests.
+- `LastTabStore` and `LastWagerStore` encapsulate preference persistence.
+- Inquiries normalizes older CSV rows before filtering, handles quoted fields, and has a request timeout. Contact reports server/connection errors in the UI. Preserve both live endpoints and their submit/fetch behavior when updating UI or copy.
+- The documentation audit checks tab coverage, README version, and Google Play limits. Run it with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit-docs.ps1`.
 
 ## Safe simplification boundaries
-Keep feature screens and their tests together. Prefer changes within these boundaries:
-
-- Keep app-wide configuration/navigation in `lib/app/` and reusable game rules/UI in `lib/shared/`.
-- Keep a feature's screen, state model, and persistence adapter in its feature folder; keep remote CSV parsing near the feature that consumes it unless a second feature needs the same schema.
-- Avoid moving native platform projects, generated files, or assets to simplify the Dart source tree.
-- If extracting repeated betting logic, first define and test a small domain-level betting-round model, then migrate one game at a time. The turn queues, raise-response rules, all-in limits, and different street completion behavior make a wholesale shared-controller rewrite high risk.
-- Consider splitting game controllers into state/rules and widgets only when the split has clear APIs and tests; avoid creating many one-class folders or abstractions that only wrap one call.
-
-The current tree already has a reasonable top-level separation. The main opportunity is reducing duplication inside the large game controllers—not flattening or relocating the project folders.
+- Keep navigation and app-wide settings in `lib/app/`, feature screens/state in `lib/features/`, and reusable rules/widgets in `lib/shared/`.
+- Keep Contact and Inquiries networking and CSV parsing inside the Information feature. `http` and package metadata remain required for user-submitted contact and package-filtered inquiry downloads.
+- Update Help, README, and store listing together when visible features or data flows change.
+- Avoid moving platform projects, generated files, or artwork to simplify Dart code.
+- If extracting betting logic, start with a tested domain abstraction and migrate one game at a time. Turn queues, raise responses, all-in limits, and street completion differ between variants.
+- Split state/rules from widgets only when the boundary has a clear API and test value; avoid one-class folders and wrappers that add no useful separation.

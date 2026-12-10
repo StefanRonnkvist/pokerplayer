@@ -277,31 +277,6 @@ void main() {
     );
   });
 
-  testWidgets('Privacy tab opens the privacy kit policy panel', (
-    tester,
-  ) async {
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetDevicePixelRatio);
-    addTearDown(tester.view.resetPhysicalSize);
-    tester.view.physicalSize = const Size(1200, 800);
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: HomeTabsPage(
-          selectedCardBackIndex: 0,
-          onCardBackSelected: (_) {},
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('Privacy'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-
-    expect(find.byKey(const ValueKey('privacy-policy-panel')), findsOneWidget);
-    expect(find.text('Privacy Policy and Warranty'), findsOneWidget);
-  });
 }
 
 class _MemoryFiveCardStateStore implements FiveCardStateStore {

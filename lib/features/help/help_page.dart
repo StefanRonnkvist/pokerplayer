@@ -119,26 +119,13 @@ class HelpPage extends StatelessWidget {
       icon: Icons.info_outline,
       title: 'Information',
       description:
-          'Use Contact to send a question with your name, return email, and '
-          'message. The app adds package, version, platform, orientation, and '
-          'screen-layout details to the inquiry. Open Inquiries to view '
-          'submissions for this app package. Both features require an internet '
-          'connection.',
-    ),
-    (
-      icon: Icons.verified_user_outlined,
-      title: 'Privacy',
-      description:
-          'Read the privacy policy and warranty disclaimer that apply to this '
-          'and the other StefanRonnkvist.com apps. The policy is bundled with '
-          'the app and works offline. At startup, the app sends its developer, '
-          'app name, package name, build date, and version to maintain the '
-          'published app list; this report does not include your name, email, '
-          'or game state. Contact sends the name, email, and message you enter '
-          'along with app and device-layout details so the developer can reply. '
-          'The Privacy tab also loads the current published project list and '
-          'this installation\'s metadata; that list and the Information tab '
-          'require an internet connection.',
+          'Contact and Inquiries require an internet connection. Contact only '
+          'sends when you submit the form: it includes the name, return email, '
+          'and message you enter, plus app version, package, platform, '
+          'orientation, and screen layout so the developer can respond. '
+          'Inquiries downloads the hosted submissions list and shows entries '
+          'for this app package. No app-data report is sent at startup, and '
+          'game state is not included in a contact message.',
     ),
     (
       icon: Icons.help_outline,
@@ -178,10 +165,12 @@ class HelpPage extends StatelessWidget {
                     'highlighted betting actions when it is your turn. Open '
                     'Settings from the app bar to configure the table or reset '
                     'funds. The last open tab is remembered and restored when '
-                    'the app reopens. Swipe the tab bar horizontally when a '
-                    'tab is outside the visible area; use the zoom in, zoom '
-                    'out, and reset zoom controls in the top-right corner of '
-                    'the table to resize the game display (75% to 200%).',
+                    'the app reopens. Contact and Inquiries in Information '
+                    'need an internet connection; other game tabs work offline. '
+                    'Swipe the tab bar horizontally when a tab is outside the '
+                    'visible area; use the zoom in, zoom out, and reset zoom '
+                    'controls in the top-right corner of the table to resize '
+                    'the game display (75% to 200%).',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],

@@ -10,7 +10,6 @@ import '../features/card_backs/card_back_selector.dart';
 import '../features/help/help_page.dart';
 import '../features/holdem/holdem_page.dart';
 import '../features/information/information_page.dart';
-import '../features/privacy/privacy_kit.dart';
 import '../features/stud/stud_page.dart';
 import '../shared/card_table_surface.dart';
 import '../shared/card_back.dart';
@@ -34,7 +33,6 @@ class HomeTabsPage extends StatefulWidget {
     'Stud7',
     "Hold'em",
     'Information',
-    'Privacy',
     'Help',
   ];
 
@@ -350,7 +348,6 @@ class _HomeTabsPageState extends State<HomeTabsPage>
               teachMode: _teachMode,
             ),
             const InformationPage(),
-            PrivacyKit.policyTab(),
             const HelpPage(),
           ],
         ),

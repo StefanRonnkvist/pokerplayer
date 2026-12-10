@@ -26,7 +26,6 @@ void main() {
       'Teach Mode',
       'Virtual Chips and Progress',
       'Information',
-      'Privacy',
       'Help',
     ]) {
       expect(find.text(title), findsOneWidget);
@@ -45,19 +44,20 @@ void main() {
     );
     expect(find.textContaining('guidance, not a guarantee'), findsOneWidget);
     expect(
-      find.textContaining('package, version, platform, orientation'),
+      find.textContaining('app version, package, platform, orientation'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('No app-data report is sent at startup'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('other game tabs work offline'),
       findsOneWidget,
     );
     expect(
       find.textContaining('virtual chips only; there is no real-money'),
       findsOneWidget,
     );
-    expect(
-      find.textContaining('privacy policy and warranty disclaimer'),
-      findsOneWidget,
-    );
-    expect(find.textContaining('published app list'), findsOneWidget);
-    expect(find.textContaining('does not include your name, email'), findsOneWidget);
-    expect(find.textContaining('current published project list'), findsOneWidget);
   });
 }

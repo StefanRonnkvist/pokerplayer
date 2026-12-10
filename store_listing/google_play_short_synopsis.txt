@@ -1,1 +1,1 @@
-Play five poker games vs computer opponents. Virtual chips only—no real money.
+Five poker games, computer opponents, Teach Mode. Virtual chips—no real money.

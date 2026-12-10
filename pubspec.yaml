@@ -1,9 +1,9 @@
 name: playpoker
 description: >-
-  Five poker variants against computer opponents, with virtual chips and no
-  real-money wagering or prizes.
+  Five classic poker games versus computer opponents. Play for virtual chips,
+  customize tables, save progress, and get betting guidance with Teach Mode.
 publish_to: 'none'
-version: 0.1.46+47
+version: 0.1.47+48
 
 environment:
   sdk: ^3.13.2
@@ -31,4 +31,4 @@ flutter:
 
 msix_config:
   display_name: Poker Player
-  msix_version: 0.1.46.47
+  msix_version: 0.1.47.48
