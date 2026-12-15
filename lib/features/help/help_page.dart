@@ -124,8 +124,9 @@ class HelpPage extends StatelessWidget {
           'and message you enter, plus app version, package, platform, '
           'orientation, and screen layout so the developer can respond. '
           'Inquiries downloads the hosted submissions list and shows entries '
-          'for this app package. No app-data report is sent at startup, and '
-          'game state is not included in a contact message.',
+          'for this app package. On startup, the app posts only the app name, '
+          'package name, developer name, and build date to the developer '
+          'website; it does not send personal data or game state.',
     ),
     (
       icon: Icons.help_outline,

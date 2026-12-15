@@ -34,7 +34,7 @@ Poker Player is a Flutter poker app with five game variants, configurable virtua
 - **Stud:** Play five-card stud with exposed cards and multi-street betting after every card.
 - **Stud7:** Play seven-card stud where each player's best five cards from seven determine the winner.
 - **Hold'em:** Play Texas Hold'em with private hole cards, shared community board (flop, turn, river), and four betting rounds.
-- **Information:** Contact the developer or view submitted inquiries. Both use the internet; Contact sends only when you submit and includes your message and app/device-layout details. The app does not send an app-data report at startup.
+- **Information:** Contact the developer or view submitted inquiries. Both use the internet; Contact sends only when you submit and includes your message and app/device-layout details. The app also sends only app identity and build-date metadata to the developer website at startup.
 - **Help:** Read in-app game rules and control guidance.
 
 Use the Settings button in the app bar to configure 2-5 players, starting virtual-chip bank, ante, the maximum Draw replacements (1-5), and Teach Mode. Defaults are five players, a 1,000-chip bank, a 2-chip ante, and up to five Draw replacements. Settings apply to the game tables; **Reset funds to defaults** also resets the player count, bank, and ante and clears the saved Five Card hand. Suggested bets are guidance rather than a guarantee of winning. Game tables adapt to the available screen size and include zoom controls.
@@ -49,7 +49,7 @@ All banks, antes, wagers, and pots are virtual. Poker Player does not support re
 
 ## Privacy
 
-Poker Player has no account or sign-in and uses no analytics, advertising, or third-party tracking. The card back, last open tab, saved Five Card hand, and last wager amount are stored locally on the device; Draw, Stud, Stud7, and Hold'em start fresh when their page is recreated. No app-data report is sent at startup. Contact sends the name, email, and message you submit, along with app and device-layout details, so the developer can reply. Inquiries downloads hosted submissions and shows entries matching this app package.
+Poker Player has no account or sign-in and uses no analytics, advertising, or third-party tracking. The card back, last open tab, saved Five Card hand, and last wager amount are stored locally on the device; Draw, Stud, Stud7, and Hold'em start fresh when their page is recreated. On startup, the app posts only its app name, package name, developer name, and build date to the developer website. Contact sends the name, email, and message you submit, along with app and device-layout details, so the developer can reply. Inquiries downloads hosted submissions and shows entries matching this app package.
 
 ## Dependencies
 

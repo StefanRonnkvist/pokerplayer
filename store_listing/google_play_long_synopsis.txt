@@ -31,7 +31,7 @@ CUSTOMIZE YOUR TABLE
 Teach Mode estimates a suggested bet from hand strength, opponents, pot, call cost, and available bank. Suggestions are guidance, not a guarantee of winning. Wagers cannot exceed the available virtual-chip bank.
 
 MORE APP TABS
-Card Backs selects the design used for face-down cards. Information offers Contact and Inquiries; both require internet access. Contact sends only when submitted and includes your name, return email, and message, plus app and device-layout details so the developer can respond. Inquiries downloads hosted submissions and displays those for this app package. The app does not send an app-data report at startup. Help explains every game, setting, and control.
+Card Backs selects the design used for face-down cards. Information offers Contact and Inquiries; both require internet access. Contact sends only when submitted and includes your name, return email, and message, plus app and device-layout details so the developer can respond. Inquiries downloads hosted submissions and displays those for this app package. On startup, the app posts only its app name, package name, developer name, and build date to the developer website. Help explains every game, setting, and control.
 
 PRIVACY AND PROGRESS
 No account, advertising, analytics, or third-party tracking is used. The selected card back, last open tab, last wager amount, and Five Card progress are saved locally on your device. Draw, Stud, Stud7, and Hold'em start fresh when their page is recreated. Contact details are sent only when you choose to submit a message. Poker Player uses a standard 52-card deck and recognizes hands from High Card through Straight Flush.
