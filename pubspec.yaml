@@ -3,7 +3,7 @@ description: >-
   Five classic poker games versus computer opponents. Play for virtual chips,
   customize tables, save progress, and get betting guidance with Teach Mode.
 publish_to: 'none'
-version: 0.1.50+51
+version: 0.1.51+52
 
 environment:
   sdk: ^3.13.2
@@ -31,4 +31,4 @@ flutter:
 
 msix_config:
   display_name: Poker Player
-  msix_version: 0.1.50.51
+  msix_version: 0.1.51.52
