@@ -119,14 +119,27 @@ class HelpPage extends StatelessWidget {
       icon: Icons.info_outline,
       title: 'Information',
       description:
-          'Contact and Inquiries require an internet connection. Contact only '
-          'sends when you submit the form: it includes the name, return email, '
-          'and message you enter, plus app version, package, platform, '
-          'orientation, and screen layout so the developer can respond. '
-          'Inquiries downloads the hosted submissions list and shows entries '
-          'for this app package. On startup, the app posts only the app name, '
-          'package name, developer name, and build date to the developer '
-          'website; it does not send personal data or game state.',
+          'Contact, Inquiries, and Upload Data require an internet connection. '
+          'Contact only sends when you submit the form: it includes the name, '
+          'return email, and message you enter, plus app version, package, '
+          'platform, orientation, and screen layout so the developer can '
+          'respond. Inquiries downloads the hosted submissions list and shows '
+          'entries for this app package. Upload Data sends a CSV copy of this '
+          'device\'s saved card back, last open tab, last wager amount, and Five '
+          'Card snapshot, plus the app name, package name, developer, and '
+          'version, to stefanronnkvist.com/appdata.csv only after you confirm. '
+          'On startup, the app posts only the app name, package name, '
+          'developer name, and build date to the developer website; it does '
+          'not send personal data.',
+    ),
+    (
+      icon: Icons.privacy_tip_outlined,
+      title: 'Privacy Policy',
+      description:
+          'Use the Privacy Policy icon in the app bar to view the policy '
+          'inside the app without changing the current tab. It shows the app '
+          'name, developer, package name, version, and date updated. No '
+          'network request is made.',
     ),
     (
       icon: Icons.help_outline,
@@ -165,9 +178,11 @@ class HelpPage extends StatelessWidget {
                     'you; the remaining seats are computer players. Use the '
                     'highlighted betting actions when it is your turn. Open '
                     'Settings from the app bar to configure the table or reset '
-                    'funds. The last open tab is remembered and restored when '
-                    'the app reopens. Contact and Inquiries in Information '
-                    'need an internet connection; other game tabs work offline. '
+                    'funds, or open the Privacy Policy from the same bar. The '
+                    'last open tab is remembered and restored when '
+                    'the app reopens. Contact, Inquiries, and Upload Data in '
+                    'Information need an internet connection; other game tabs '
+                    'work offline. '
                     'Swipe the tab bar horizontally when a tab is outside the '
                     'visible area; use the zoom in, zoom out, and reset zoom '
                     'controls in the top-right corner of the table to resize '

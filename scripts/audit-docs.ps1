@@ -30,6 +30,7 @@ $shortPath = Get-RequiredFile 'store_listing/google_play_short_synopsis.txt'
 $fullPath = Get-RequiredFile 'store_listing/google_play_long_synopsis.txt'
 $helpPath = Get-RequiredFile 'lib/features/help/help_page.dart'
 $tabsPath = Get-RequiredFile 'lib/app/home_tabs_page.dart'
+$metadataPath = Get-RequiredFile 'lib/app/app_metadata.dart'
 
 $pubspec = Get-Content -Path $pubspecPath -Raw
 $readme = Get-Content -Path $readmePath -Raw
@@ -37,6 +38,7 @@ $short = Get-Content -Path $shortPath -Raw
 $full = Get-Content -Path $fullPath -Raw
 $help = Get-Content -Path $helpPath -Raw
 $tabsSource = Get-Content -Path $tabsPath -Raw
+$metadata = Get-Content -Path $metadataPath -Raw
 
 $failures = New-Object System.Collections.Generic.List[string]
 $checks = New-Object System.Collections.Generic.List[string]
@@ -135,6 +137,15 @@ Add-Check -name 'README points at the store listing copy' -passed ($readme -matc
     -detail 'README should name the store_listing/ folder'
 Add-Check -name 'README names the app version' -passed ($readme -match [regex]::Escape($appVersion)) `
     -detail "README should mention pubspec version $appVersion"
+
+$metadataVersionMatch = [regex]::Match(
+    $metadata,
+    "(?m)^const\s+String\s+appVersion\s*=\s*'([^']*)';"
+)
+$metadataVersion = if ($metadataVersionMatch.Success) { $metadataVersionMatch.Groups[1].Value } else { '' }
+Add-Check -name 'app_metadata.dart appVersion matches pubspec.yaml' `
+    -passed ($metadataVersion -eq $appVersion) `
+    -detail "app_metadata.dart has '$metadataVersion', pubspec.yaml has '$appVersion'"
 
 # --- 5. Google Play field limits ---------------------------------------------
 

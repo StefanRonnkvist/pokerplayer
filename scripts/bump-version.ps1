@@ -56,6 +56,27 @@ if (-not $msixUpdated) {
 
 Set-Content -Path $pubspecPath -Value ($lines -join [Environment]::NewLine)
 
+# Keep the version embedded in the app (shown in the Privacy Policy page) in
+# step with pubspec.yaml.
+$metadataPath = Join-Path $root 'lib/app/app_metadata.dart'
+if (Test-Path $metadataPath) {
+    $metadataLines = Get-Content -Path $metadataPath
+    $appVersionUpdated = $false
+
+    for ($i = 0; $i -lt $metadataLines.Count; $i++) {
+        if ($metadataLines[$i] -match "^(const String appVersion = ')[^']*(';)") {
+            $metadataLines[$i] = "$($Matches[1])$newVersion$($Matches[2])"
+            $appVersionUpdated = $true
+        }
+    }
+
+    if (-not $appVersionUpdated) {
+        throw "Could not find const String appVersion in lib/app/app_metadata.dart"
+    }
+
+    Set-Content -Path $metadataPath -Value ($metadataLines -join [Environment]::NewLine)
+}
+
 $androidPropsPath = Join-Path $root 'android/local.properties'
 if (Test-Path $androidPropsPath) {
     $androidLines = Get-Content -Path $androidPropsPath
@@ -89,6 +110,7 @@ $androidVersionCode = $build
 $msixVersion = "$major.$minor.$newPatch.$build"
 
 Write-Host "Flutter version: $androidVersionName+$androidVersionCode"
+Write-Host "app_metadata.dart appVersion: $androidVersionName+$androidVersionCode"
 Write-Host "Android versionName: $androidVersionName"
 Write-Host "Android versionCode: $androidVersionCode"
 Write-Host "MSIX version: $msixVersion"
@@ -98,7 +120,18 @@ if (-not $NoGit) {
     if ($LASTEXITCODE -eq 0 -and $gitRoot) {
         $gitStatus = git -C $root status --short
         if ($gitStatus) {
-            git -C $root add pubspec.yaml android/local.properties
+            $trackedFiles = @(
+                'pubspec.yaml',
+                'android/local.properties',
+                'lib/app/app_metadata.dart'
+            ) | Where-Object {
+                $ErrorActionPreference = 'Continue'
+                git -C $root ls-files --error-unmatch -- $_ 2>$null | Out-Null
+                $LASTEXITCODE -eq 0
+            }
+            if ($trackedFiles) {
+                git -C $root add -- $trackedFiles
+            }
             if ($LASTEXITCODE -eq 0) {
                 git -C $root commit -m "Bump app version to $major.$minor.$newPatch+$build" --no-verify
             }

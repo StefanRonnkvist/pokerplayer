@@ -12,9 +12,12 @@ lib/
 │   ├── draw/                  # Five-card Draw
 │   ├── stud/                  # Shared Stud / Stud7 / Hold'em game controller
 │   ├── holdem/                # Hold'em configuration entry point
-│   ├── information/           # Contact submission and hosted Inquiries viewer
-│   └── help/                  # In-app game and control guidance
-└── shared/                    # Poker rules, AI, widgets, betting, persistence
+│   ├── information/           # Contact submission, hosted Inquiries viewer, upload data
+│   └── help/                   # In-app game and control guidance
+├── widgets/
+│   └── privacy_policy_tab.dart # In-app Privacy Policy dialog and sections
+├── shared/                    # Poker rules, AI, widgets, betting, persistence
+└── services/                  # Startup app-data report (appdata.php) and CSV upload (appdata.csv)
 
 test/                          # Unit/widget tests following app/features/shared
 assets/                        # Chip images and splash artwork
@@ -27,10 +30,11 @@ android/ web/ windows/ ...     # Flutter platform builds
 ## Runtime and network flows
 1. `main.dart` initializes Flutter and runs `PlayPokerApp`.
 2. `PlayPokerApp` loads the saved card back and tab index alongside a short splash delay, then creates `HomeTabsPage`.
-3. `HomeTabsPage` owns the eight top-level tabs and shared table settings. Game widgets receive the selected card back and table configuration through constructor arguments.
+3. `HomeTabsPage` owns the eight top-level tabs and shared table settings. The app bar also has a Privacy Policy button that calls `showPrivacyPolicy(context)` to open the policy dialog without changing the tab. Game widgets receive the selected card back and table configuration through constructor arguments.
 4. Contact posts a URL-encoded form to `https://stefanronnkvist.com/contact.php` only after the user submits it. The request includes entered contact details/message and app, platform, and layout metadata.
 5. Inquiries fetches `https://stefanronnkvist.com/submissions.csv`, parses quoted CSV, and filters rows by the current app package. These Information actions need internet; poker games work offline.
 6. `SharedPreferencesAsync` persists the selected card back, last open tab, last wager amount, and Five Card snapshot. Other poker variants start fresh when their page is recreated.
+7. Upload Data in Information calls `uploadCurrentAppData()`, which builds a CSV from the saved shared-preferences values plus app identity and POSTs it to `https://stefanronnkvist.com/appdata.csv` only after the user confirms. Startup reporting calls `postAppData()` once, fire-and-forget, and never blocks the UI.
 
 ## Code and logic review
 - `shared/poker_hand.dart` owns hand evaluation and tie breakers; `shared/computer_strategy.dart` contains computer betting decisions and estimates.

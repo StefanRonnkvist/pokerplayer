@@ -7,7 +7,7 @@ void main() {
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.physicalSize = const Size(800, 3400);
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
@@ -26,6 +26,7 @@ void main() {
       'Teach Mode',
       'Virtual Chips and Progress',
       'Information',
+      'Privacy Policy',
       'Help',
     ]) {
       expect(find.text(title), findsOneWidget);
@@ -52,6 +53,11 @@ void main() {
     );
     expect(find.textContaining('posts only the app name'), findsOneWidget);
     expect(find.textContaining('other game tabs work offline'), findsOneWidget);
+    expect(find.textContaining('appdata.csv only after you confirm'), findsOneWidget);
+    expect(
+      find.textContaining('Privacy Policy icon in the app bar'),
+      findsOneWidget,
+    );
     expect(
       find.textContaining('virtual chips only; there is no real-money'),
       findsOneWidget,

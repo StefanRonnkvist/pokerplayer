@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'app_data_upload_panel.dart';
 import 'contact_page.dart';
 import 'submissions_csv_page.dart';
 
@@ -15,7 +16,7 @@ class InformationPage extends StatelessWidget {
     final ColorScheme colors = Theme.of(context).colorScheme;
 
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: ColoredBox(
         color: colors.surface,
         child: Column(
@@ -29,6 +30,10 @@ class InformationPage extends StatelessWidget {
                     text: 'Contact',
                   ),
                   Tab(icon: Icon(Icons.inbox_outlined), text: 'Inquiries'),
+                  Tab(
+                    icon: Icon(Icons.cloud_upload_outlined),
+                    text: 'Upload Data',
+                  ),
                 ],
               ),
             ),
@@ -41,6 +46,7 @@ class InformationPage extends StatelessWidget {
                     wrapInScaffold: false,
                   ),
                   const SubmissionsCsvCardsView(),
+                  const AppDataUploadPanel(),
                 ],
               ),
             ),

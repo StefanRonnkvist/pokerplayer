@@ -34,8 +34,10 @@ Poker Player is a Flutter poker app with five game variants, configurable virtua
 - **Stud:** Play five-card stud with exposed cards and multi-street betting after every card.
 - **Stud7:** Play seven-card stud where each player's best five cards from seven determine the winner.
 - **Hold'em:** Play Texas Hold'em with private hole cards, shared community board (flop, turn, river), and four betting rounds.
-- **Information:** Contact the developer or view submitted inquiries. Both use the internet; Contact sends only when you submit and includes your message and app/device-layout details. The app also sends only app identity and build-date metadata to the developer website at startup.
+- **Information:** Contact the developer, view submitted inquiries, or upload a CSV copy of saved app data. All three use the internet; Contact sends only when you submit and includes your message and app/device-layout details. Upload Data sends this device's saved card back, last open tab, last wager amount, and Five Card snapshot plus the app name, package name, developer, and version to `stefanronnkvist.com/appdata.csv` only after you confirm. The app also sends only app identity and build-date metadata to the developer website at startup.
 - **Help:** Read in-app game rules and control guidance.
+
+Use the **Privacy Policy** button (shield icon) in the app bar to display the Privacy Policy in-app (no network request). The dialog can be closed to return to the app or left open to keep reading on the tab.
 
 Use the Settings button in the app bar to configure 2-5 players, starting virtual-chip bank, ante, the maximum Draw replacements (1-5), and Teach Mode. Defaults are five players, a 1,000-chip bank, a 2-chip ante, and up to five Draw replacements. Settings apply to the game tables; **Reset funds to defaults** also resets the player count, bank, and ante and clears the saved Five Card hand. Suggested bets are guidance rather than a guarantee of winning. Game tables adapt to the available screen size and include zoom controls.
 
@@ -49,11 +51,13 @@ All banks, antes, wagers, and pots are virtual. Poker Player does not support re
 
 ## Privacy
 
-Poker Player has no account or sign-in and uses no analytics, advertising, or third-party tracking. The card back, last open tab, saved Five Card hand, and last wager amount are stored locally on the device; Draw, Stud, Stud7, and Hold'em start fresh when their page is recreated. On startup, the app posts only its app name, package name, developer name, and build date to the developer website. Contact sends the name, email, and message you submit, along with app and device-layout details, so the developer can reply. Inquiries downloads hosted submissions and shows entries matching this app package.
+The **Privacy Policy** button in the app bar opens a dialog with the app's programmatic identity (programmer, package name, version, and date updated) and the policy sections: Information Collection, Data Storage, Third-Party Services, Warranty Disclaimer, and Policy Changes. The policy text lives in `privacyPolicySections` in `lib/widgets/privacy_policy_tab.dart`; the metadata comes from `lib/app/app_metadata.dart`, whose `appVersion` is kept in step with `pubspec.yaml` by `scripts/bump-version.ps1` and checked by `scripts/audit-docs.ps1`.
+
+Poker Player has no account or sign-in and uses no analytics, advertising, or third-party tracking. The card back, last open tab, saved Five Card hand, and last wager amount are stored locally on the device; Draw, Stud, Stud7, and Hold'em start fresh when their page is recreated. On startup, the app posts only its app name, package name, developer name, and build date to the developer website. Contact sends the name, email, and message you submit, along with app and device-layout details, so the developer can reply. Inquiries downloads hosted submissions and shows entries matching this app package. Upload Data is optional and only sends a CSV copy of saved local values (card back, last open tab, last wager amount, and Five Card snapshot) plus app identity to `stefanronnkvist.com/appdata.csv` after you confirm.
 
 ## Dependencies
 
-- `http` sends Contact messages and loads Inquiries.
+- `http` sends Contact messages, loads Inquiries, and uploads app data.
 - `package_info_plus` supplies the app version attached to inquiries.
 - `shared_preferences` persists card back, tab, Five Card state, and wager settings.
 - `playing_cards` provides card models; `material_ui` supplies the widget theme.
@@ -119,7 +123,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The current app version is **0.1.46+47**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. Update this README version when the app version changes.
+The current app version is **0.1.51+52**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. Update this README version when the app version changes.
 
 ## Store Listing
 
@@ -130,4 +134,4 @@ Google Play copy is maintained in `store_listing/`:
 
 ## Project Layout
 
-The concise source tree and feature boundaries are documented in [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md). In brief, `lib/app/` owns startup and navigation; `lib/features/` contains game, Information, and Help screens; `lib/shared/` holds reusable poker logic, table widgets, and persistence; and `test/` mirrors those boundaries. The `assets/` folder contains chip art and the splash icon, while `scripts/`, `tool/`, and `store_listing/` contain release utilities and publishing copy.
+The concise source tree and feature boundaries are documented in [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md). In brief, `lib/app/` owns startup and navigation; `lib/features/` contains game, Information, and Help screens; `lib/shared/` holds reusable poker logic, table widgets, and persistence; `lib/widgets/privacy_policy_tab.dart` holds the in-app privacy policy; and `test/` mirrors those boundaries. The `assets/` folder contains chip art and the splash icon, while `scripts/`, `tool/`, and `store_listing/` contain release utilities and publishing copy.
