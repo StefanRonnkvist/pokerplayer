@@ -2,8 +2,11 @@ name: playpoker
 description: >-
   Five classic poker games versus computer opponents. Play for virtual chips,
   customize tables, save progress, and get betting guidance with Teach Mode.
+  Optional internet features include contact, submissions, confirmed app-data
+  CSV upload, and a startup report of app name, package name, developer name,
+  and build date.
 publish_to: 'none'
-version: 0.1.51+52
+version: 0.1.52+53
 
 environment:
   sdk: ^3.13.2
@@ -31,4 +34,4 @@ flutter:
 
 msix_config:
   display_name: Poker Player
-  msix_version: 0.1.51.52
+  msix_version: 0.1.52.53
