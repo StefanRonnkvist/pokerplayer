@@ -4,7 +4,7 @@ This guide captures the useful Dart source boundaries and runtime paths. Native 
 ## Simplified structure
 ```text
 lib/
-├── main.dart                  # Flutter entry point
+├── main.dart                  # Flutter entry point, fire-and-forget startup report
 ├── app/                       # Startup, splash, root tabs, shared table settings
 ├── features/
 │   ├── card_backs/            # Card-back selection
@@ -13,14 +13,14 @@ lib/
 │   ├── stud/                  # Shared Stud / Stud7 / Hold'em game controller
 │   ├── holdem/                # Hold'em configuration entry point
 │   ├── information/           # Contact submission, hosted Inquiries viewer, upload data
-│   └── help/                   # In-app game and control guidance
+│   └── help/                  # Grouped, numbered in-app guidance (HelpSection list)
 ├── widgets/
 │   └── privacy_policy_tab.dart # In-app Privacy Policy dialog and sections
 ├── shared/                    # Poker rules, AI, widgets, betting, persistence
 └── services/                  # Startup app-data report (appdata.php) and CSV upload (appdata.csv)
 
 test/                          # Unit/widget tests following app/features/shared
-assets/                        # Chip images and splash artwork
+assets/                        # Chip images, splash artwork, reporting handoff notes
 store_listing/                 # Google Play descriptions
 scripts/                       # Audits, versioning, release helpers
 tool/                          # Release packaging and dependency utilities
@@ -28,7 +28,7 @@ android/ web/ windows/ ...     # Flutter platform builds
 ```
 
 ## Runtime and network flows
-1. `main.dart` initializes Flutter and runs `PlayPokerApp`.
+1. `main.dart` initializes Flutter, starts `postAppData()` without awaiting it, and runs `PlayPokerApp`.
 2. `PlayPokerApp` loads the saved card back and tab index alongside a short splash delay, then creates `HomeTabsPage`.
 3. `HomeTabsPage` owns the eight top-level tabs and shared table settings. The app bar also has a Privacy Policy button that calls `showPrivacyPolicy(context)` to open the policy dialog without changing the tab. Game widgets receive the selected card back and table configuration through constructor arguments.
 4. Contact posts a URL-encoded form to `https://stefanronnkvist.com/contact.php` only after the user submits it. The request includes entered contact details/message and app, platform, and layout metadata.
@@ -43,6 +43,8 @@ android/ web/ windows/ ...     # Flutter platform builds
 - `FiveCardState` validates and version-checks serialized snapshots. Its persistence adapter is injectable for tests.
 - `LastTabStore` and `LastWagerStore` encapsulate preference persistence.
 - Inquiries normalizes older CSV rows before filtering, handles quoted fields, and has a request timeout. Contact reports server/connection errors in the UI. Preserve both live endpoints and their submit/fetch behavior when updating UI or copy.
+- The Help tab keeps its content in a typed `HelpSection` list with a `group` field; `HelpPage` renders group headers, quick tips, and per-group numbering. Section titles must match the tab labels in `HomeTabsPage._tabLabels` for the audit to pass.
+- `lib/app/app_metadata.dart` is the single source of app identity; `scripts/bump-version.ps1` keeps `appVersion` in sync with `pubspec.yaml`.
 - The documentation audit checks tab coverage, README version, and Google Play limits. Run it with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit-docs.ps1`.
 
 ## Safe simplification boundaries

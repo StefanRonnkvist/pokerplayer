@@ -51,9 +51,28 @@ void main() {
       find.textContaining('app version, package, platform, orientation'),
       findsOneWidget,
     );
+    expect(find.text('Getting Started'), findsOneWidget);
+    expect(find.text('Games'), findsOneWidget);
+    expect(find.text('Table Options'), findsOneWidget);
+    expect(find.text('Quick tips'), findsOneWidget);
+    expect(find.textContaining('Deal Card N button'), findsOneWidget);
+    expect(
+      find.textContaining('Draw N and Stand Pat buttons appear'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('Deal Hole Cards for the pre-flop'),
+      findsOneWidget,
+    );
     expect(find.textContaining('posts only the app name'), findsOneWidget);
-    expect(find.textContaining('other game tabs work offline'), findsOneWidget);
-    expect(find.textContaining('appdata.csv only after you confirm'), findsOneWidget);
+    expect(
+      find.textContaining('Help work without a connection'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('appdata.csv only after you confirm'),
+      findsOneWidget,
+    );
     expect(
       find.textContaining('Privacy Policy icon in the app bar'),
       findsOneWidget,
