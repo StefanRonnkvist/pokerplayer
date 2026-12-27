@@ -6,7 +6,7 @@ description: >-
   CSV upload, and a startup report of app name, package name, developer name,
   and build date.
 publish_to: 'none'
-version: 0.1.53+54
+version: 0.1.54+55
 
 environment:
   sdk: ^3.13.2
@@ -34,4 +34,4 @@ flutter:
 
 msix_config:
   display_name: Poker Player
-  msix_version: 0.1.53.54
+  msix_version: 0.1.54.55
