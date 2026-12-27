@@ -1,3 +1,5 @@
+# Poker Player: five poker variants against computer opponents, played
+# with virtual chips only (no real-money wagering or prizes).
 name: playpoker
 description: >-
   Five classic poker games versus computer opponents. Play for virtual chips,
@@ -6,7 +8,7 @@ description: >-
   CSV upload, and a startup report of app name, package name, developer name,
   and build date.
 publish_to: 'none'
-version: 0.1.54+55
+version: 0.1.55+56
 
 environment:
   sdk: ^3.13.2
@@ -30,8 +32,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
-    - web/icons/icon-512.png
 
 msix_config:
   display_name: Poker Player
-  msix_version: 0.1.54.55
+  msix_version: 0.1.55.56

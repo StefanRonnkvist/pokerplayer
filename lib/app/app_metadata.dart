@@ -5,7 +5,7 @@ const String appPackageName = 'com.stefanronnkvist.paid.playpoker';
 const String appDeveloper = 'Stefan Ronnkvist';
 
 /// Version from pubspec.yaml, kept in sync by scripts/bump-version.ps1.
-const String appVersion = '0.1.54+55';
+const String appVersion = '0.1.55+56';
 
 /// Parses a pubspec.yaml `version:` line into a `major.minor.patch+build`
 /// string, or returns null when the line does not hold a valid version.
