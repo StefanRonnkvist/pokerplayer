@@ -8,8 +8,7 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 $targets = @(
-  'ios\Flutter\ephemeral\Packages',
-  'macos\Flutter\ephemeral\Packages'
+  'windows\flutter\ephemeral\.plugin_symlinks'
 )
 
 foreach ($target in $targets) {

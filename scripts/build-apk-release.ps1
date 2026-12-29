@@ -16,11 +16,7 @@ if ($KillFlutterProcesses) {
 }
 
 $pathsToReset = @(
-  'ios/Flutter/ephemeral/Packages',
-  'macos/Flutter/ephemeral/Packages',
-  'linux/flutter/ephemeral/.plugin_symlinks',
   'windows/flutter/ephemeral/.plugin_symlinks',
-  'macos/Flutter/ephemeral/.plugin_symlinks',
   'build/app/intermediates/merged_native_libs',
   'build/app/intermediates/assets/release/mergeReleaseAssets',
   'build/app/intermediates/incremental/packageRelease',

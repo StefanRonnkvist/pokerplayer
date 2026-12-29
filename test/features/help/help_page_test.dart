@@ -66,6 +66,10 @@ void main() {
     );
     expect(find.textContaining('posts only the app name'), findsOneWidget);
     expect(
+      find.textContaining('tap your five cards to reveal'),
+      findsOneWidget,
+    );
+    expect(
       find.textContaining('Help work without a connection'),
       findsOneWidget,
     );

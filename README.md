@@ -4,7 +4,7 @@ Poker Player is a Flutter poker app with five game variants, configurable virtua
 
 ## Poker Games
 
-- **Five Card:** Deal five cards to each player, complete a betting round, reveal active hands, and compare standard poker rankings.
+- **Five Card:** Deal five cards to each player, complete a betting round, tap your cards to reveal your hand (computer hands reveal automatically), and compare standard poker rankings. **Shuffle** deals a fresh deck order; **New Deal** starts the next hand.
 - **Draw:** Complete a betting round, then tap the cards you want to replace and press **Draw N** (labeled with the number of tapped cards), or choose **Stand Pat** to keep all five cards. The Draw and Stand Pat controls stay visible on the felt with a gray fill while they are unavailable, and the remaining hands go to showdown.
 - **Stud:** Five-card stud with the first and fifth cards down, cards two through four up, and betting after every card.
 - **Stud7:** Seven-card stud with the first and seventh cards down, five cards up, and betting after every card. The best five-card combination wins.
@@ -14,8 +14,9 @@ Poker Player is a Flutter poker app with five game variants, configurable virtua
 
 - Configure 2-5 players, starting bank, and ante for the poker tables.
 - Set the maximum number of replacement cards for Draw.
-- Bet, raise, call, check, or fold with computer opponents that consider hand strength and pot odds. Unavailable betting actions remain visible on the felt with a gray disabled fill so the control layout never changes.
+- Bet, raise, call, check, or fold with computer opponents that consider hand strength and pot odds. Unavailable betting actions remain visible on the felt with a gray disabled fill so the control layout never changes; available actions show an up arrow.
 - Prefill each bet or raise window with the last amount entered; the value persists across sessions.
+- If you cannot cover a call, a dialog offers to add the starting bank or exactly enough to call.
 - Reopen on the last tab that was open before the app was closed or restarted.
 - See a playful random quip when a computer opponent wins two hands in a row outright; ties and Player 1 wins break the streak.
 - Enable Teach Mode to see a suggested bet for Player 1 based on the current hand, opponents, pot, call cost, and available bank.
@@ -40,9 +41,9 @@ Poker Player is a Flutter poker app with five game variants, configurable virtua
 
 Use the **Privacy Policy** button (shield icon) in the app bar to display the Privacy Policy in-app (no network request). The dialog can be closed to return to the app or left open to keep reading on the tab.
 
-Use the Settings button in the app bar to configure 2-5 players, starting virtual-chip bank, ante, the maximum Draw replacements (1-5), and Teach Mode. Defaults are five players, a 1,000-chip bank, a 2-chip ante, up to five Draw replacements, and Teach Mode off. Settings apply to the game tables; **Reset funds to defaults** also resets the player count, bank, and ante and clears the saved Five Card hand. Suggested bets are guidance rather than a guarantee of winning. Game tables adapt to the available screen size and include zoom controls.
+Use the Settings button in the app bar to configure 2-5 players, starting virtual-chip bank, ante, the maximum Draw replacements (1-5), and Teach Mode. Defaults are five players, a 1,000-chip bank, a 2-chip ante, up to five Draw replacements, and Teach Mode off. Settings apply to the game tables; **Reset funds to defaults** restores the 1,000-chip bank and 2-chip ante, sets the player count back to five, and clears the saved Five Card hand. Suggested bets are guidance rather than a guarantee of winning. Game tables adapt to the available screen size and include zoom controls.
 
-Select **Deal** to begin a hand and post the ante. Available betting actions are highlighted: **Bet** opens the wagering, **Raise** increases it, **Call** matches it, **Check** passes when no call is required, and **Fold** leaves the hand. Wagers cannot exceed the player's available virtual-chip bank. Stud, Stud7, and Hold'em deal one street at a time with their own Deal buttons (Deal First Card / Deal Card N, or Deal Hole Cards / Deal Flop / Deal Turn / Deal River) and a betting round after each one.
+Select **Deal** to begin a hand and post the ante. Available betting actions are highlighted: **Bet** opens the wagering, **Raise** increases it, **Call** matches it, **Check** passes when no call is required, and **Fold** leaves the hand. Wagers cannot exceed the player's available virtual-chip bank. Stud, Stud7, and Hold'em deal one street at a time with their own Deal buttons (Deal First Card / Deal Card N, or Deal Hole Cards / Deal Flop / Deal Turn / Deal River) and a betting round after each one; **Shuffle** resets the deck before the first card.
 
 ## State Restoration
 
@@ -52,7 +53,7 @@ All banks, antes, wagers, and pots are virtual. Poker Player does not support re
 
 ## Privacy
 
-The **Privacy Policy** button in the app bar opens a dialog with the app's programmatic identity (programmer, package name, version, and date updated) and the policy sections: Information Collection, Data Storage, Third-Party Services, Warranty Disclaimer, and Policy Changes. The policy text lives in `privacyPolicySections` in `lib/widgets/privacy_policy_tab.dart`; the metadata comes from `lib/app/app_metadata.dart`, whose `appVersion` is kept in step with `pubspec.yaml` by `scripts/bump-version.ps1` and checked by `scripts/audit-docs.ps1`.
+The **Privacy Policy** button in the app bar opens a dialog with the app's programmatic identity (programmer, package name, version, and date updated) and the policy sections: Information Collection, Data Storage, Third-Party Services, Warranty Disclaimer, and Policy Changes. The policy text lives in `privacyPolicySections` in `lib/features/help/privacy_policy_tab.dart`; the metadata comes from `lib/app/app_metadata.dart`, whose `appVersion` is kept in step with `pubspec.yaml` by `scripts/bump-version.ps1` and checked by `scripts/audit-docs.ps1`.
 
 Poker Player has no account or sign-in and uses no analytics, advertising, or third-party tracking. The card back, last open tab, saved Five Card hand, and last wager amount are stored locally on the device; Draw, Stud, Stud7, and Hold'em start fresh when their page is recreated. On startup, the app posts only its app name, package name, developer name, and build date to the developer website. Contact sends the name, email, and message you submit, along with app and device-layout details, so the developer can reply. Inquiries downloads hosted submissions and shows entries matching this app package. Upload Data is optional and only sends a CSV copy of saved local values (card back, last open tab, last wager amount, and Five Card snapshot) plus app identity to `stefanronnkvist.com/appdata.csv` after you confirm.
 
@@ -67,7 +68,7 @@ Poker Player has no account or sign-in and uses no analytics, advertising, or th
 ## Requirements
 
 - [Flutter](https://docs.flutter.dev/get-started/install) with Dart SDK 3.13.2 or later
-- Platform tooling for each intended build target
+- Platform tooling for each intended build target: Android (APK/AAB), Web, and Windows (MSIX). The `ios/`, `linux/`, and `macos/` scaffolds are not part of this project.
 
 ## Getting Started
 
@@ -127,7 +128,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The current app version is **0.1.55+56**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. `scripts/bump-version.ps1` bumps `pubspec.yaml`, `msix_config.msix_version`, `lib/app/app_metadata.dart`, and `android/local.properties` together; update the version in this README and re-run `scripts/audit-docs.ps1` when the app version changes.
+The current app version is **0.1.57+58**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. `scripts/bump-version.ps1` bumps `pubspec.yaml`, `msix_config.msix_version`, `lib/app/app_metadata.dart`, and `android/local.properties` together; update the version in this README and re-run `scripts/audit-docs.ps1` when the app version changes.
 
 ## Store Listing
 
@@ -138,4 +139,4 @@ Google Play copy is maintained in `store_listing/`:
 
 ## Project Layout
 
-The concise source tree and feature boundaries are documented in [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md). In brief, `lib/app/` owns startup and navigation; `lib/features/` contains game, Information, and Help screens; `lib/services/` holds the startup report and CSV upload; `lib/shared/` holds reusable poker logic, table widgets, and persistence; `lib/widgets/privacy_policy_tab.dart` holds the in-app privacy policy; and `test/` mirrors those boundaries. The `assets/` folder contains chip art and the splash icon, while `scripts/`, `tool/`, and `store_listing/` contain release utilities and publishing copy.
+The concise source tree and feature boundaries are documented in [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md). In brief, `lib/app/` owns startup and navigation; `lib/features/` contains the game screens, Information, Help, and the in-app Privacy Policy (`lib/features/help/privacy_policy_tab.dart`); `lib/services/` holds the startup report and CSV upload; `lib/shared/` holds reusable poker logic, table widgets, and persistence; and `test/` mirrors those boundaries. The `assets/` folder contains chip art and the splash icon, while `scripts/`, `tool/`, and `store_listing/` contain release utilities and publishing copy.

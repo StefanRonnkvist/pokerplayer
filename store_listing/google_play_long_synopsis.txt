@@ -1,36 +1,35 @@
-Poker Player brings five classic poker variants together with virtual chips and computer-controlled opponents. Take the Player 1 seat, configure a table for 2-5 players, and choose how to play each hand. No account or sign-in is required. All chips are virtual: there is no real-money wagering or prizes.
+Poker Player brings five classic poker variants together with virtual chips and computer opponents. Take the Player 1 seat, configure a table for 2-5 players, and play each hand your way. No account or sign-in is required. All chips are virtual: there is no real-money wagering or prizes.
 
 FIVE CARD
-Deal five cards to every player, complete a betting round, and reveal active hands. Standard poker rankings and tie-break rules determine the winner or split pot. Your in-progress Five Card hand, bankrolls, wagers, actions, folds, and result are restored when you return.
+Deal five cards to every player and complete a betting round. Tap your cards to reveal your hand; computer hands reveal automatically. Standard poker rankings and tie-break rules decide the winner or split the pot. Shuffle deals a fresh deck order, and New Deal starts the next hand. Your in-progress hand, bankrolls, wagers, actions, folds, and result are restored when you return.
 
 DRAW
 Play five-card draw with a configurable replacement limit. After betting, tap cards to replace and choose Draw N, or Stand Pat to keep all five. Draw and Stand Pat stay visible, grayed out while unavailable. Computer players pick their own discards before showdown.
 
 FIVE-CARD STUD
-Bet as five cards arrive. Cards one and five are face down; cards two through four are visible. Tap your down cards to view them. The pot is awarded after the final betting round or when only one player remains.
+Bet as five cards arrive. Cards one and five are face down; cards two through four are visible. Tap your down cards to view them. The pot goes to the last player standing or after the final betting round.
 
 SEVEN-CARD STUD (STUD7)
 Play seven-card stud with betting as cards arrive. The first and seventh cards are down and five cards are visible. The best five-card hand from each active player's seven cards wins.
 
 TEXAS HOLD'EM
-Receive two private hole cards and play four betting rounds: pre-flop, flop, turn, and river. Five community cards build the board. The best five-card hand from seven available cards wins. This table uses the configured ante rather than blinds.
+Receive two private hole cards and play four betting rounds: pre-flop, flop, turn, and river. Five community cards build the board, and the best five-card hand from seven cards wins. This table uses the configured ante rather than blinds.
 
 CUSTOMIZE YOUR TABLE
 - Choose 2-5 players and set the starting virtual-chip bank and ante
-- Set the maximum number of Draw replacements (1-5)
+- Set the maximum Draw replacements (1-5)
 - Enable Teach Mode for Player 1 betting suggestions
-- Bet, raise, call, check, or fold; computer opponents respond automatically
-- Watch computer play continue after you fold
-- Award the pot or split it between tied winners
+- Bet, raise, call, check, or fold; computers respond automatically, and play continues if you fold
+- Split the pot between tied winners, or add the starting bank or enough to call when your bank is short
 - See animated wager and bankroll stacks across 13 chip denominations
 - Choose from 10 card-back designs and retain your selection
 - Zoom responsive game tables from 75% to 200%
-- Reopen the last tab and prefill wager dialogs with your last amount
+- Reopen the last tab; wager dialogs prefill with your last amount
 - Reset table defaults and clear the saved Five Card hand
 Teach Mode estimates a suggested bet from hand strength, opponents, pot, call cost, and available bank. Suggestions are guidance, not a guarantee of winning. Wagers cannot exceed the available virtual-chip bank.
 
 MORE APP TABS
-Card Backs selects the design used for face-down cards. Information offers Contact, Inquiries, and Upload Data; all need internet access. Contact sends only when submitted and includes your name, return email, and message, plus app and device-layout details so the developer can respond. Inquiries shows hosted submissions for this app package. Upload Data sends a CSV copy of saved local values (card back, last open tab, last wager amount, and Five Card snapshot) plus the app name, package, developer, and version to stefanronnkvist.com/appdata.csv, only after you confirm. On startup, the app posts only its app name, package name, developer name, and build date to the developer website. Help groups quick tips with numbered guidance for every tab and control. A Privacy Policy button in the app bar opens the full in-app policy, including the app version and build date, without changing your current tab and without a network request.
+Card Backs selects the design used for face-down cards. Information offers Contact, Inquiries, and Upload Data; all need internet access. Contact sends only when submitted and includes your name, return email, and message, plus app and device-layout details so the developer can respond. Inquiries shows hosted submissions for this app package. Upload Data sends a CSV copy of saved local values (card back, last open tab, last wager amount, and Five Card snapshot) plus the app name, package, developer, and version to stefanronnkvist.com/appdata.csv, only after you confirm. On startup, the app posts only its app name, package name, developer name, and build date to the developer website. Help offers quick tips and numbered guidance for every tab. A Privacy Policy button in the app bar opens the full in-app policy with the app version and build date, without changing tabs or making a network request.
 
 PRIVACY AND PROGRESS
-No account, advertising, analytics, or third-party tracking. The selected card back, last open tab, last wager amount, and Five Card progress are saved locally on your device. Draw, Stud, Stud7, and Hold'em start fresh when their page is recreated. Contact details are sent only when you choose to submit a message. Saved app data is uploaded only when you choose Upload Data and confirm. The full policy can be read any time from the Privacy Policy button. Poker Player uses a standard 52-card deck and recognizes hands from High Card to Straight Flush.
+No account, advertising, analytics, or third-party tracking. The selected card back, last open tab, last wager amount, and Five Card progress are saved locally on your device. Draw, Stud, Stud7, and Hold'em start fresh when recreated. Contact details are sent only when you submit a message, and saved app data is uploaded only after you confirm. The full policy is always available from the Privacy Policy button. Poker Player uses a standard 52-card deck and ranks hands from High Card to Straight Flush.

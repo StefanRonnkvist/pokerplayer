@@ -35,10 +35,11 @@ const _helpSections = <HelpSection>[
     title: 'Five Card',
     description:
         'Select Deal to give every player five cards and post the ante. '
-        'After the betting round settles, tap your cards to reveal your hand; '
-        'computer hands reveal automatically. Select New Deal for a finished '
-        'hand, or Shuffle to start with a fresh deck order. This game restores '
-        'the current hand and bankrolls when you return.',
+        'After the betting round settles, tap your five cards to reveal your '
+        'hand; computer hands reveal automatically and the pot is awarded once '
+        'every active hand is face up. Select New Deal for a finished hand, or '
+        'Shuffle to start with a fresh deck order. This game restores the '
+        'current hand and bankrolls when you return.',
   ),
   HelpSection(
     group: HelpGroup.games,
@@ -49,9 +50,10 @@ const _helpSections = <HelpSection>[
         'round settles, the Draw N and Stand Pat buttons appear; both stay '
         'on the felt with a gray fill while they are unavailable. Tap the '
         'cards you want to replace and select Draw N (labeled with the number '
-        'of tapped cards). You can replace up to the limit set in Settings, '
-        'or choose Stand Pat to keep all five cards. Computer players choose '
-        'their own discards before showdown.',
+        'of tapped cards); the status line shows Select up to N cards. You can '
+        'replace up to the limit set in Settings, or choose Stand Pat to keep '
+        'all five cards. Computer players choose their own discards before '
+        'showdown.',
   ),
   HelpSection(
     group: HelpGroup.games,
@@ -63,7 +65,7 @@ const _helpSections = <HelpSection>[
         'every card. The first and fifth cards are down; cards two through '
         'four are visible. Tap your first or fifth card to view it. The pot '
         'is awarded after the fifth betting round or when only one player '
-        'remains.',
+        'remains. Shuffle resets the deck before the first card.',
   ),
   HelpSection(
     group: HelpGroup.games,
@@ -106,12 +108,15 @@ const _helpSections = <HelpSection>[
         'starting bank, the ante, the maximum Draw replacements (1-5), and '
         'Teach Mode. Defaults are five players, a 1,000-chip bank, a 2-chip '
         'ante, up to five Draw replacements, and Teach Mode turned off. Reset '
-        'funds to defaults restores those values and clears the saved Five '
-        'Card hand. Player 1 is you. Bet opens the wagering, Raise increases '
-        'it, Call matches it, and Fold leaves the hand. Check passes without '
-        'wagering when no call is required. Unavailable actions are disabled, '
-        'and computer play continues if you fold. Bet and raise windows '
-        'prefill with the last amount you entered.',
+        'funds to defaults restores the bank and ante and clears the saved '
+        'Five Card hand. Player 1 is you. Bet opens the wagering, Raise '
+        'increases it, Call matches it, and Fold leaves the hand. Check passes '
+        'without wagering when no call is required. Unavailable actions stay '
+        'visible with a gray fill; available ones show an up arrow, and '
+        'computer play continues if you fold. Bet and raise dialogs open '
+        'prefilled with the last amount you entered. If you cannot cover a '
+        'call, a dialog offers to add the starting bank or exactly enough to '
+        'call.',
   ),
   HelpSection(
     group: HelpGroup.tableOptions,
@@ -119,9 +124,9 @@ const _helpSections = <HelpSection>[
     title: 'Teach Mode',
     description:
         'Turn on Teach Mode in Settings to show Player 1 a recommended bet '
-        'during betting turns. The estimate uses hand strength, opponents, '
-        'the pot, call cost, and your available bank. It is guidance, not a '
-        'guarantee of winning.',
+        'line during betting turns on every table. The estimate uses hand '
+        'strength, opponents, the pot, call cost, and your available bank. It '
+        'is guidance, not a guarantee of winning.',
   ),
   HelpSection(
     group: HelpGroup.progress,

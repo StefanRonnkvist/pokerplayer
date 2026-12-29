@@ -13,18 +13,16 @@ lib/
 │   ├── stud/                  # Shared Stud / Stud7 / Hold'em game controller
 │   ├── holdem/                # Hold'em configuration entry point
 │   ├── information/           # Contact submission, hosted Inquiries viewer, upload data
-│   └── help/                  # Grouped, numbered in-app guidance (HelpSection list)
-├── widgets/
-│   └── privacy_policy_tab.dart # In-app Privacy Policy dialog and sections
+│   └── help/                  # Grouped, numbered in-app guidance (help_page.dart) and the Privacy Policy dialog (privacy_policy_tab.dart)
 ├── shared/                    # Poker rules, AI, widgets, betting, persistence
 └── services/                  # Startup app-data report (appdata.php) and CSV upload (appdata.csv)
 
-test/                          # Unit/widget tests following app/features/shared
+test/                          # Unit/widget tests following app/features/shared; privacy_policy_test.dart sits in test/features/help/ beside help_page_test.dart
 assets/                        # Chip images, splash artwork, reporting handoff notes
 store_listing/                 # Google Play descriptions
 scripts/                       # Audits, versioning, release helpers
 tool/                          # Release packaging and dependency utilities
-android/ web/ windows/ ...     # Flutter platform builds
+android/ web/ windows/          # Flutter platform builds; this app ships Android, Web, and Windows
 ```
 
 ## Runtime and network flows
@@ -35,6 +33,7 @@ android/ web/ windows/ ...     # Flutter platform builds
 5. Inquiries fetches `https://stefanronnkvist.com/submissions.csv`, parses quoted CSV, and filters rows by the current app package. These Information actions need internet; poker games work offline.
 6. `SharedPreferencesAsync` persists the selected card back, last open tab, last wager amount, and Five Card snapshot. Other poker variants start fresh when their page is recreated.
 7. Upload Data in Information calls `uploadCurrentAppData()`, which builds a CSV from the saved shared-preferences values plus app identity and POSTs it to `https://stefanronnkvist.com/appdata.csv` only after the user confirms. Startup reporting calls `postAppData()` once, fire-and-forget, and never blocks the UI.
+8. None of the network calls are made at build time or required for play: Contact (`contact.php`), Inquiries (`submissions.csv`), Upload Data (`appdata.csv`), and the startup report (`appdata.php`) all use `package:http` at runtime and are the only internet fetches.
 
 ## Code and logic review
 - `shared/poker_hand.dart` owns hand evaluation and tie breakers; `shared/computer_strategy.dart` contains computer betting decisions and estimates.
@@ -45,6 +44,8 @@ android/ web/ windows/ ...     # Flutter platform builds
 - Inquiries normalizes older CSV rows before filtering, handles quoted fields, and has a request timeout. Contact reports server/connection errors in the UI. Preserve both live endpoints and their submit/fetch behavior when updating UI or copy.
 - The Help tab keeps its content in a typed `HelpSection` list with a `group` field; `HelpPage` renders group headers, quick tips, and per-group numbering. Section titles must match the tab labels in `HomeTabsPage._tabLabels` for the audit to pass.
 - `lib/app/app_metadata.dart` is the single source of app identity; `scripts/bump-version.ps1` keeps `appVersion` in sync with `pubspec.yaml`.
+- The in-app Privacy Policy lives next to the Help feature in `lib/features/help/privacy_policy_tab.dart` (tested by `test/features/help/privacy_policy_test.dart`) and is opened from the app bar by `showPrivacyPolicy(context)`; `lib/app/home_tabs_page.dart` imports it from there. The old `lib/widgets/` folder and `test/widgets/` folder were removed when those files moved.
+- Non-app leftovers were removed: a stray browser-probe text file at the repo root, `tool/_breakeven.ps1` (an unrelated airline fare script), and `scripts/probe-filepicker-migration.ps1` (unused probe). The unused `ios/`, `linux/`, and `macos/` Flutter scaffolds were also deleted because no release task builds them. Some cleanup scripts still list those paths and simply skip them.
 - The documentation audit checks tab coverage, README version, and Google Play limits. Run it with `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit-docs.ps1`.
 
 ## Safe simplification boundaries

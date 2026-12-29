@@ -14,7 +14,7 @@ import '../features/stud/stud_page.dart';
 import '../shared/card_table_surface.dart';
 import '../shared/card_back.dart';
 import '../shared/last_tab_store.dart';
-import '../widgets/privacy_policy_tab.dart';
+import '../features/help/privacy_policy_tab.dart';
 
 /// Hosts all game variants and distributes shared table settings to each tab.
 class HomeTabsPage extends StatefulWidget {
