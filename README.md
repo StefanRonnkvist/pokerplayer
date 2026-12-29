@@ -128,7 +128,7 @@ For an Android APK build that first clears common locked build outputs:
 ./scripts/build-apk-release.ps1 -KillFlutterProcesses
 ```
 
-The current app version is **0.1.57+58**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. `scripts/bump-version.ps1` bumps `pubspec.yaml`, `msix_config.msix_version`, `lib/app/app_metadata.dart`, and `android/local.properties` together; update the version in this README and re-run `scripts/audit-docs.ps1` when the app version changes.
+The current app version is **0.1.58+59**, defined in `pubspec.yaml` using Flutter's `major.minor.patch+build` format. `scripts/bump-version.ps1` bumps `pubspec.yaml`, `msix_config.msix_version`, `lib/app/app_metadata.dart`, and `android/local.properties` together; update the version in this README and re-run `scripts/audit-docs.ps1` when the app version changes. The MSIX package version is `major.minor.patch.0` (its revision must always be 0 for Microsoft Store acceptance); the build number is tracked in `pubspec.yaml`'s `+build` suffix instead.
 
 ## Store Listing
 

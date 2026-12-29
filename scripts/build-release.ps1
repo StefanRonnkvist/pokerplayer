@@ -26,7 +26,7 @@ if ($line -notmatch '^version:\s*([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)\s*$') {
 
 $buildName = $Matches[1]
 $buildNumber = $Matches[2]
-$msixVersion = "$buildName.$buildNumber"
+$msixVersion = "$buildName.0"
 
 switch ($Target) {
     'apk' {
