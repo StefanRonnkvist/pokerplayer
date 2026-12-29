@@ -8,7 +8,7 @@ description: >-
   confirmed app-data CSV upload, and a startup report of app name, package
   name, developer name, and build date.
 publish_to: 'none'
-version: 0.1.58+59
+version: 0.1.59+60
 homepage: https://playpoker.stefanronnkvist.com
 
 environment:
@@ -38,4 +38,4 @@ msix_config:
   display_name: Poker Player
   publisher_display_name: Stefan Ronnkvist
   identity_name: com.stefanronnkvist.paid.playpoker
-  msix_version: 0.1.58.59
+  msix_version: 0.1.59.0
