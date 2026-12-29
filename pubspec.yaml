@@ -3,12 +3,13 @@
 name: playpoker
 description: >-
   Five classic poker games versus computer opponents. Play for virtual chips,
-  customize tables, save progress, and get betting guidance with Teach Mode.
-  Optional internet features include contact, submissions, confirmed app-data
-  CSV upload, and a startup report of app name, package name, developer name,
-  and build date.
+  customize tables, keep Five Card progress, and get betting guidance with
+  Teach Mode. Optional internet features cover contact, hosted inquiries,
+  confirmed app-data CSV upload, and a startup report of app name, package
+  name, developer name, and build date.
 publish_to: 'none'
-version: 0.1.57+58
+version: 0.1.58+59
+homepage: https://playpoker.stefanronnkvist.com
 
 environment:
   sdk: ^3.13.2
@@ -35,4 +36,6 @@ flutter:
 
 msix_config:
   display_name: Poker Player
-  msix_version: 0.1.57.58
+  publisher_display_name: Stefan Ronnkvist
+  identity_name: com.stefanronnkvist.paid.playpoker
+  msix_version: 0.1.58.59
